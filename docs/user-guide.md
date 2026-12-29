@@ -59,7 +59,7 @@ assistant.
 
 ### Install it
 
-1. Download the installer from the **Releases** section of DIVA's GitHub page.
+1. [Download the installer](https://github.com/pathologyDIVA/DIVA-app/releases/latest) from DIVA's GitHub page: click **DIVA-Setup-….exe** under **Assets**.
 2. Double-click it and follow the steps. You don't need administrator rights.
 3. If Windows says it "protected your PC", click **More info**, then **Run anyway**. This appears because the installer isn't
    signed.

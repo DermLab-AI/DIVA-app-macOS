@@ -10,6 +10,8 @@
 **The Pathology Digital Image Viewer & Analyzer:** a free, open-source Windows app for whole-slide pathology images. View,
 annotate and measure tissue, and train your own AI models. It all runs on your own computer, with no coding and no cloud.
 
+<p align="center"><b><a href="https://github.com/pathologyDIVA/DIVA-app/releases/latest">Download DIVA for Windows</a></b> &nbsp;·&nbsp; <a href="docs/user-guide.md">User guide</a></p>
+
 <p align="center"><img src="docs/screenshot.png" alt="DIVA showing a slide colored by its AI features" width="900"></p>
 
 DIVA is for pathologists and researchers who want to use AI on their slides without writing code. It works alongside QuPath:
@@ -36,7 +38,7 @@ annotations move both ways.
 You need Windows 10 (64-bit) and 2 GB of free disk space. DIVA hasn't been tested on Windows 11 yet. A graphics card makes the AI
 features faster, but isn't required. An NVIDIA card is needed only to *train* area segmentation and cell phenotyping models.
 
-1. Download the installer from this page's **Releases** section.
+1. [Download the installer](https://github.com/pathologyDIVA/DIVA-app/releases/latest): on that page, click **DIVA-Setup-….exe** under **Assets**.
 2. Run it. It doesn't need administrator rights.
 3. If Windows says it "protected your PC", click **More info**, then **Run anyway**. This appears because the installer isn't
    signed.
