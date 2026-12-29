@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use DIVA in your work, please cite it as below."
+type: software
+title: "DIVA: the Pathology Digital Image Viewer & Analyzer"
+abstract: "A free, open-source Windows app to view, annotate and measure whole-slide pathology images, and to train and run AI models on them, without writing code."
+authors:
+  - family-names: Martin
+    given-names: Daniel
+version: 1.2.0
+date-released: 2026-12-29
+license: Apache-2.0
+repository-code: "https://github.com/pathologyDIVA/DIVA-app"
+keywords:
+  - digital pathology
+  - whole-slide imaging
+  - histopathology
+  - image analysis
+  - deep learning

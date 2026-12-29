@@ -1,0 +1,20 @@
+PySide6_Essentials>=6.10         # the interface (Qt)
+# slide readers: DIVA's own for SVS, NDPI, DICOM and OME-TIFF tiles (with OpenSlide, tifffile, wsidicom);
+# lamelle for MRXS and every other format (MIT / Apache-2.0), OpenSlide as its fallback; TiffSlide for odd TIFFs
+lamelle>=0.2.0
+openslide-bin>=4.0.1
+openslide-python>=1.4
+tiffslide>=4.0
+wsidicom>=0.36
+# annotations: shape geometry (adding / cutting out, masks)
+shapely>=2.1
+# running the models: ONNX Runtime (DirectML: any DirectX 12 GPU, else the CPU)
+onnxruntime-directml>=1.24
+scipy>=1.18
+# making the embeddings model's ONNX file the first time (torch also for aligning slides)
+timm>=1.0
+torch>=2.15
+onnx>=1.23
+opencv-contrib-python-headless>=5.1     # the wand: edges, fills, outlines (the contrib build: VALIS, Align slides, needs it)
+numba>=0.68                       # the wand: matting maths compiled (optional; NumPy without it, slower)
+anthropic>=2.20                   # the LLM assistant: Claude (Apache-2.0); other LLMs through the standard library
