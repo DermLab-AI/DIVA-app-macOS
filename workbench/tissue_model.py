@@ -2,8 +2,7 @@
 
 Two kinds of model share all of that: "quick" (the per-cell logistic regression below: seconds, a 4 x 4 pixel
 class map) and "deep" (a small U-Net-style decoder on the encoder's three feature maps and the image itself, trained
-with PyTorch in its own process, see deep_train.py: on the GPU with CUDA (the training environment .venv-train; no
-CUDA, no training); exported to ONNX and run like the encoder: a class for every model pixel, edges that follow the
+with PyTorch in its own process, see deep_train.py: on a GPU with Apple Metal or CUDA; exported to ONNX and run like the encoder: a class for every model pixel, edges that follow the
 tissue).
 
 A model is a list of classes, each learning from the annotation layers linked to it (by layer ID: a layer keeps
@@ -869,7 +868,7 @@ def crop_at(slide, geoms, mpp, x, y):
 
 def train_python():
     """The Python that trains deep models: the training environment's (PyTorch with CUDA, see training_tools.py) when
-    it is there, else DIVA's own (whose PyTorch must then have CUDA: the trainers refuse the processor)."""
+    it is there, else DIVA's own (whose PyTorch must then have Metal or CUDA)."""
     from . import training_tools
     return training_tools.python() or sys.executable
 
@@ -1693,7 +1692,7 @@ class RunJob(QObject):
         try:
             with resources.timed("opening the slide"):
                 self.slide.open()
-            if sys.platform == "win32" and getattr(self.slide, "is_real", False):
+            if sys.platform in ("win32", "darwin") and getattr(self.slide, "is_real", False):
                 raw, px, dev = self._isolated_map()
             else:
                 with resources.timed("loading the model"):

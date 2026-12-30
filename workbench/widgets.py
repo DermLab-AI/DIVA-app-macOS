@@ -243,6 +243,7 @@ class FoldSection(QWidget):
         outer.setContentsMargins(6, 6, 6, 6)        # (the title row reaches 8 px past the text: its hover fill)
         outer.setSpacing(4)
         self.head = _FoldHead(title.upper())
+        self.head.setFocusPolicy(Qt.StrongFocus)
         self.head.setObjectName("foldHead")
         self.head.setCursor(Qt.PointingHandCursor)
         self.head.setIconSize(QSize(14, 14))

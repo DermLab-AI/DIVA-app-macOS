@@ -7,6 +7,7 @@ import time
 from pathlib import Path
 
 sys.path.insert(0, sys.argv[1])
+from _start import ome_sample
 import os as _os  # noqa: E402
 import tempfile as _tempfile  # noqa: E402
 if not _os.environ.get("DIVA_DATA"):               # never the person's own data (Documents/DIVA)
@@ -138,7 +139,7 @@ prof_path = scratch / "test-linear-profile.icc"
 prof_path.write_bytes(s.icc_profile.tobytes())
 
 # ---- a slide without a profile, then load one
-o = groups["OME-TIFF"]["Leica-2.ome.tiff"]
+o = groups["OME-TIFF"][ome_sample(2)]
 win.open_slide(o); wsi.THUMBS.wait(); evwait(100)
 res.append(("slide without a profile: tooltip says so", "has none" in b.toolTip().lower(), b.toolTip()))
 v._set_view(1 / dpr / 2, QPointF(o.width * .5, o.height * .5)); settle()

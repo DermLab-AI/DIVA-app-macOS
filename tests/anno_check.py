@@ -11,7 +11,7 @@ sys.path.insert(0, sys.argv[1])
 out = Path(sys.argv[2]); out.mkdir(exist_ok=True)
 os.environ["DIVA_DATA"] = tempfile.mkdtemp(prefix="diva_anno_")
 from PySide6.QtCore import QEvent, QPoint, QPointF, Qt
-from PySide6.QtGui import QKeyEvent
+from PySide6.QtGui import QKeyEvent, QMouseEvent
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication
 from workbench import annotations as A, slides as wsi, theme
@@ -207,10 +207,24 @@ lab.set_active(0)
 tool("freehand")
 ring = doc.layers[0].annos[0]
 ring_id, area0, n0 = ring.id, ring.geom.area, doc.count()
-QTest.mouseMove(v.viewport(), c + QPoint(199, 0)); evwait(20)
+
+
+def hover(p):
+    vp = v.viewport()
+    if sys.platform == "darwin":
+        # QTest.mouseMove without a pressed button relies on moving the
+        # desktop cursor, which doesn't reach a background macOS window.
+        QApplication.sendEvent(vp, QMouseEvent(QEvent.MouseMove, QPointF(p), QPointF(vp.mapToGlobal(p)),
+                                               Qt.NoButton, Qt.NoButton, Qt.NoModifier))
+    else:
+        QTest.mouseMove(vp, p)
+    evwait(20)
+
+
+hover(c + QPoint(199, 0))
 check("freehand over a shape's outline: that outline is highlighted (what a stroke from here would reshape)",
       v._edge_hover is not None and v._edge_hover[1] is ring)
-QTest.mouseMove(v.viewport(), c + QPoint(-300, 0)); evwait(20)
+hover(c + QPoint(-300, 0))
 check("... and not away from it", v._edge_hover is None)
 n_undo = len(doc._undo)
 stroke([c + QPoint(196, -40), c + QPoint(260, -40), c + QPoint(260, 40), c + QPoint(196, 40)])

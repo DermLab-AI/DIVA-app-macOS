@@ -248,7 +248,7 @@ STAGES = [
     ("tiffslide", "Loading slide readers", ("tiffslide",), 1.2),
     ("wsidicom", "Loading slide readers", ("wsidicom",), 0.8),
     ("annotations", "Loading annotations", ("workbench.annotations",), 0.3),
-    ("analysis", "Loading analysis tools", ("workbench.features", "workbench.tissue_model", "workbench.cells"), 0.6),
+    ("analysis", "Loading analysis tools", ("workbench.features", "workbench.tissue_model", "workbench.cells") + (("torch",) if sys.platform == "darwin" else ()), 0.6),
     ("interface", "Loading the interface", ("workbench.viewer", "workbench.panels", "workbench.app"), 0.5),
     ("window", "Building the window", (), 0.6),
     ("show", "Opening", (), 0.4),
@@ -396,6 +396,10 @@ def main(argv=None):
     """`python -m workbench`: the loading screen, the rest of DIVA in stages, then the window."""
     argv = argv if argv is not None else sys.argv
     shield_children()
+    if "--demo" in argv:
+        # Keep all demo annotations, models and analyses out of Documents/DIVA.
+        os.environ["DIVA_DATA"] = str(Path(__file__).resolve().parents[1] / ".local" / "Demo")
+        os.environ["DIVA_DEMO"] = "1"
     app = make_app(argv)
     try:
         from . import sessionlog

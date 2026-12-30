@@ -12,6 +12,7 @@ from pathlib import Path
 
 ROOT = Path(sys.argv[1] if len(sys.argv) > 1 else ".").resolve()
 sys.path.insert(0, str(ROOT))
+from _start import ome_sample
 import os as _os  # noqa: E402
 import tempfile as _tempfile  # noqa: E402
 if not _os.environ.get("DIVA_DATA"):               # never the person's own data (Documents/DIVA)
@@ -40,7 +41,7 @@ WANT = {
     "3DHISTECH-1": (82, "pixel size"),          # 0.1213 um/px: 3DHISTECH's "82x"
     "Hamamatsu-2": (44, "pixel size"),
     "Leica-4": (10, "file, resampled"),         # says 40x, pixels are 1.05 um (a 40x scan shrunk 4x)
-    "Leica-1.ome.tiff": (20, "file"), "Leica-2.ome.tiff": (40, "file"),
+    ome_sample(1): (20, "file"), ome_sample(2): (40, "file"),
     "CMU-1-Saved-1_2.mrxs": (20, "file"), "CMU-1.ndpi": (20, "file"), "Hamamatsu-2.ndpi": (40, "file"),
     "Leica-1.scn": (20, "file"), "Philips-1.tiff": (44, "pixel size"),
     "CMU-1.tiff": (20, "default"),              # no real pixel size in the file

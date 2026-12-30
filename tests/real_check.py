@@ -13,8 +13,8 @@ if not _os.environ.get("DIVA_DATA"):               # never the person's own data
     _os.environ["DIVA_DATA"] = _tempfile.mkdtemp(prefix="diva_real_")
 out = Path(sys.argv[2])
 out.mkdir(exist_ok=True)
-from PySide6.QtCore import QPoint, QPointF, Qt
-from PySide6.QtGui import QImage
+from PySide6.QtCore import QEvent, QPoint, QPointF, Qt
+from PySide6.QtGui import QImage, QMouseEvent
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication
 from workbench import slides as wsi, theme
@@ -95,7 +95,14 @@ for s in reals:
     vp = v.viewport(); a = vp.rect().center()
     QTest.mousePress(vp, Qt.LeftButton, Qt.NoModifier, a)
     for k in range(1, 11):
-        QTest.mouseMove(vp, a + QPoint(-30 * k, 0)); evwait(5)
+        p = a + QPoint(-30 * k, 0)
+        if sys.platform == "darwin":
+            # Deliver the drag directly to this view, independent of the desktop pointer.
+            QApplication.sendEvent(vp, QMouseEvent(QEvent.MouseMove, QPointF(p), QPointF(vp.mapToGlobal(p)),
+                                                   Qt.NoButton, Qt.LeftButton, Qt.NoModifier))
+        else:
+            QTest.mouseMove(vp, p)
+        evwait(5)
     QTest.mouseRelease(vp, Qt.LeftButton, Qt.NoModifier, a + QPoint(-300, 0))
     c1 = v.mapToScene(v.viewport().rect().center())
     moved = (c1.x() - c0.x()) * v.transform().m11()

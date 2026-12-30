@@ -16,6 +16,13 @@ FLOOR = 256 * 1024 ** 2  # ... but may always use this much
 
 def memory():
     """(total, free) bytes of RAM, right now."""
+    if sys.platform == "darwin":
+        try:
+            import psutil
+            ram = psutil.virtual_memory()
+            return ram.total, ram.available
+        except (ImportError, OSError):
+            pass
     if sys.platform == "win32":
         class MEMORYSTATUSEX(ctypes.Structure):
             _fields_ = [("dwLength", ctypes.c_ulong), ("dwMemoryLoad", ctypes.c_ulong),
@@ -140,7 +147,7 @@ def summary():
         _i, name, mem = a
         parts.append(f"{name}, {size_text(mem)}" if mem >= 256 * 1024 ** 2 else f"{name} (shares the memory)")
     else:
-        parts.append("no graphics card found for AI (the processor does it)")
+        parts.append("CPU inference" if sys.platform == "darwin" else "no graphics card found for AI (the processor does it)")
     return ", ".join(parts)
 
 
@@ -272,8 +279,10 @@ def steps_sum(a, b):
 
 def steps_text(done, total):
     """One line for the log: each step's seconds, how often it happened, and what no step accounts for."""
-    parts = [f"{name} {secs:.1f} s" + (f" ({n:,}x)" if n > 1 else "") for name, (n, secs) in done.items()
-             if secs >= 0.05]
+    parts = []
+    for name, (n, secs) in done.items():
+        duration = f"{secs:.1f} s" if secs >= 0.05 else f"{secs * 1000:.1f} ms"
+        parts.append(f"{name} {duration}" + (f" ({n:,}x)" if n > 1 else ""))
     other = max(0.0, total - sum(secs for _n, secs in done.values()))
     where = f" (at: {steps_left()})" if other >= LEFT_S and steps_left() else ""
     return ", ".join(parts + [f"other {other:.1f} s{where}"])

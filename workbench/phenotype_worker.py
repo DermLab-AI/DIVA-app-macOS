@@ -1,4 +1,4 @@
-"""Train the phenotype CNN in DIVA's optional CUDA training environment."""
+"""Train the phenotype CNN on Apple Metal or CUDA."""
 import base64
 import io
 import json
@@ -20,17 +20,23 @@ def _send(**event):
 def _device(classes):
     import torch
 
-    # Training needs CUDA (no training on the processor). Check this PyTorch build can run the model on the card.
-    if not torch.cuda.is_available():
-        raise RuntimeError(NO_CUDA)
+    metal = sys.platform == "darwin" and torch.backends.mps.is_available()
+    if not metal and not torch.cuda.is_available():
+        raise RuntimeError("Training needs Apple Metal (MPS) or CUDA")
     try:
-        device = torch.device("cuda")
+        device = torch.device("mps" if metal else "cuda")
         probe = phenotype.network(classes).to(device)
         x = torch.zeros((1, 3, phenotype.PATCH, phenotype.PATCH), device=device)
         probe(x).sum().backward()
+        if metal:
+            torch.mps.synchronize()
+            return device, "Apple Metal (MPS)"
         torch.cuda.synchronize(device)
         return device, f"CUDA ({torch.cuda.get_device_name(device)})"
     except (RuntimeError, AssertionError) as e:
+        if metal:
+            _send(note=f"MPS probe failed: {e}")
+            raise RuntimeError("Apple Metal training unavailable") from e
         _send(note=f"CUDA probe failed: {e}")
         raise RuntimeError(NO_CUDA) from e
 

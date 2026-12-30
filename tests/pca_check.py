@@ -146,7 +146,7 @@ t0 = time.perf_counter()
 ex.runRequested.emit(ex.pca_slides.slides(), None, True, ex.scale())     # (the button: grayed out until a has some)
 lines, shot_taken = [], [False]
 while (win.pca_job is not None or win.jobs.busy()) and time.perf_counter() - t0 < 300:
-    wait(50); ticks[0] += 1
+    wait(10); ticks[0] += 1  # count UI turns even on sub-second runs
     lines.append((ex.pct.text(), ex.times.text()))
     if not shot_taken[0] and "left" in ex.times.text() and "estimating" not in ex.times.text():
         win.tools.grab().save(os.path.join(out, "progress.png")); shot_taken[0] = True
@@ -274,7 +274,7 @@ res.append(("fine scale: same scale for every slide of the run (the 20x scan's)"
 ex.scale_combo.setCurrentIndex(0)
 # cancel, while making a bigger slide's embeddings: nothing half-made is left
 c3 = by["CMU-3.svs"]
-ex.embedRequested.emit([c3], "coarse"); wait(1500)                  # (about 5 s in all: cancel early)
+ex.embedRequested.emit([c3], "coarse"); wait(100)  # faster Macs finish this run in under a second
 ex.cancel_btn.click()
 t0 = time.perf_counter()
 while (win.pca_job is not None or win.jobs.busy()) and time.perf_counter() - t0 < 60:

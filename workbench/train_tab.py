@@ -1,6 +1,7 @@
 """The Train tab: tissue models, their classes and slides, training and the Live Preview controls."""
 
 
+import sys
 import numpy as np
 
 from PySide6.QtCore import QPoint, QSize, QTimer, Qt, Signal
@@ -870,14 +871,17 @@ class TrainTab(Page):
         """This computer's memory (free right now) and the graphics card AI runs on, under Settings."""
         if self.is_phenotype():
             device = (self.model.get("metrics") or {}).get("device")
-            self.computer.setText(f"Last trained on {device}" if device else "Trains on an NVIDIA GPU (CUDA)",
-                                  "Phenotyping\nTrains at 0.5 µm/px with CUDA. Runs on any GPU")
+            backend = "Apple Metal (MPS)" if sys.platform == "darwin" else "an NVIDIA GPU (CUDA)"
+            self.computer.setText(f"Last trained on {device}" if device else f"Trains on {backend}",
+                                  f"Phenotyping\nTrains at 0.5 µm/px on {backend}")
             return
         try:
             from . import resources
             total, free = resources.memory()
             a = resources.ai_gpu()
             gpu = "no AI graphics card" if not a else a[1]
+            if sys.platform == "darwin":
+                gpu = "Apple Metal" if training_tools.ready() else "CPU inference"
             for w in ("NVIDIA ", "GeForce ", "Intel(R) ", "AMD ", "Radeon(TM) "):
                 gpu = gpu.replace(w, "")
             self.computer.setText(f"{round(total / resources.GB)} GB ({resources.size_text(free)} free), {gpu}",
@@ -1883,7 +1887,7 @@ class TrainTab(Page):
             if kind not in training_tools.KINDS or training_tools.ready():
                 card.say(self.ABOUT[kind][1])
             elif not training_tools.nvidia():
-                card.say("Needs an NVIDIA graphics card", enabled=False)
+                card.say(training_tools.missing(), enabled=False)
             elif self.tools_box.job is not None:
                 card.say("One-time setup is running")
             else:

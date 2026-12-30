@@ -757,7 +757,9 @@ class WandTool:
         token = wd.pop("watch", None)
         if token is None:
             return
-        text = sessionlog.watch_done(token)
+        tm = wd["t"]
+        cpu = tm["cpu1"] - tm["cpu0"] if "cpu1" in tm and "cpu0" in tm else None
+        text = sessionlog.watch_done(token, cpu)
         if text is None:
             return
         sessionlog.log("slow", text)

@@ -4,6 +4,7 @@ their sections listed on the left.
 They are turned into HTML here (only the Markdown they use: headings, paragraphs, lists, tables, code, links, bold,
 italic, quotes), so headings get anchors for the links inside them and nothing depends on what opens .md files."""
 import html
+import sys
 import re
 from pathlib import Path
 
@@ -173,13 +174,16 @@ class GuideWindow(PanelDialog):
 
     def _render(self):
         body, _ = to_html(Path(self._path).read_text(encoding="utf-8"))
+        mono = "Menlo" if sys.platform == "darwin" else "Consolas"
+        if sys.platform == "darwin" and self._path == PATH:
+            body = body.replace("Ctrl+", "Cmd+").replace("Alt+", "Option+")
         bar = self.text.verticalScrollBar()
         at = bar.value()
         self.text.document().setDefaultStyleSheet(
             f"body {{ color: {theme.TEXT}; font-size: 13px; }} a {{ color: {theme.TOOL_ON}; }}"
             f"h1 {{ font-size: 21px; margin-top: 22px; }} h2 {{ font-size: 17px; margin-top: 18px; }}"
             f"h3 {{ font-size: 14px; margin-top: 12px; }} p, li {{ line-height: 135%; }}"
-            f"code, pre {{ font-family: Consolas; }} th {{ font-weight: 600; }}")
+            f"code, pre {{ font-family: {mono}; }} th {{ font-weight: 600; }}")
         self.text.setHtml(f"<body>{body}</body>")
         bar.setValue(at)
 

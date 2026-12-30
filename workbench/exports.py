@@ -86,7 +86,9 @@ def show_in_explorer(paths):
     import sys
     for p in map(Path, paths):
         if p.exists():
-            if sys.platform == "win32":
+            if sys.platform == "darwin":
+                subprocess.Popen(["/usr/bin/open", "-R", str(p)])
+            elif sys.platform == "win32":
                 subprocess.Popen(["explorer", "/select,", str(p)])
             else:
                 from PySide6.QtCore import QUrl
@@ -142,7 +144,7 @@ class ExportsWindow(PanelDialog):
         v.addWidget(self.list, 1)
         row = QHBoxLayout()
         self.b_show = button("Show in folder")
-        self.b_show.setToolTip("Show in folder\nThe exported file in Explorer")
+        self.b_show.setToolTip("Show in folder\nReveal the exported file")
         self.b_show.clicked.connect(lambda: self._show(self.list.currentItem()))
         row.addWidget(self.b_show)
         row.addStretch()

@@ -1,6 +1,7 @@
 """Checks: slide-tab right-click menu, reopen, reveal; Live Preview border over tab; empty-state slide icon."""
 import sys
 sys.path.insert(0, sys.argv[1])
+from _start import ome_sample
 import os as _os  # noqa: E402
 import tempfile as _tempfile  # noqa: E402
 if not _os.environ.get("DIVA_DATA"):               # never the person's own data (Documents/DIVA)
@@ -34,7 +35,7 @@ res.append(("close others", names() == [mid.name], names()))
 QTest.keyClick(win, Qt.Key_T, Qt.ControlModifier | Qt.ShiftModifier)
 res.append(("Ctrl+Shift+T reopens", len(names()) == 2, names()))
 # reveal in database: pick a slide from another folder
-other = next(s for s in folder_slides(DATABASE[0]) if s.name == "Leica-1.ome.tiff")   # in the OME-TIFF folder
+other = next(s for s in folder_slides(DATABASE[0]) if s.name == ome_sample(1))   # in the OME-TIFF folder
 win.open_slide(other)
 win.slides.select_folder(["Sample slides", "SVS"])                                      # a different folder
 win.reveal_in_database(other)

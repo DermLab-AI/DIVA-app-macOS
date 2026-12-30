@@ -64,7 +64,10 @@ def import_painted_classes(tab):
                 selected.append(action.text())
             popup.close()
 
-    QTimer.singleShot(100, choose_action)
+    # Let the tab finish laying out. QMenu.exec runs the next UI turn
+    # with its popup open, even if macOS deactivates the window shortly after.
+    wait(100)
+    QTimer.singleShot(0, choose_action)
     click(tab.add_class_btn)
     return selected
 

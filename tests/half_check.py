@@ -11,6 +11,7 @@ from pathlib import Path
 
 ROOT = Path(sys.argv[1] if len(sys.argv) > 1 else ".").resolve()
 sys.path.insert(0, str(ROOT))
+from _start import ome_sample
 import os as _os  # noqa: E402
 import tempfile as _tempfile  # noqa: E402
 if not _os.environ.get("DIVA_DATA"):               # never the person's own data (Documents/DIVA)
@@ -63,7 +64,7 @@ def psnr(a, b):
 by = {s.name: s for g, _ in wsi.SAMPLE_GROUPS for s in wsi.scan_folder(wsi.SAMPLE_DIR / g)}
 
 # ---- where half-size levels are added
-for name in ("CMU-1.svs", "CMU-3.svs", "Leica-4", "3DHISTECH-1", "Leica-1.ome.tiff"):
+for name in ("CMU-1.svs", "CMU-3.svs", "Leica-4", "3DHISTECH-1", ome_sample(1)):
     s = by.get(name)
     if s is not None:
         s.open()

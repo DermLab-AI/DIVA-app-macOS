@@ -380,7 +380,7 @@ startup = tm.TrainJob(dm, items)
 check("stopping segmentation before its first fit cancels without requesting a checkpoint",
       startup.finish_now() and startup._cancel.is_set() and not startup._enough.is_set())
 
-if os.name == "nt":
+if sys.platform in ("win32", "darwin"):
     from unittest.mock import patch
 
     start_child = tm.subprocess.Popen
@@ -389,8 +389,9 @@ if os.name == "nt":
     def crash_first(args, **kwargs):
         devices.append(kwargs["env"].get("DIVA_AREA_CPU"))
         if len(devices) == 1:
-            # Windows' signed process exit value for a native access violation.
-            return start_child([sys.executable, "-I", "-c", "import os; os._exit(-1073741819)"], **kwargs)
+            # A native failure has an NTSTATUS on Windows and a negative signal code on POSIX.
+            crash = "import os; os._exit(-1073741819)" if os.name == "nt" else "import os; os.kill(os.getpid(), 9)"
+            return start_child([sys.executable, "-I", "-c", crash], **kwargs)
         return start_child(args, **kwargs)
 
     bounds = (0, 0, 256, 256)

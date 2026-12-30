@@ -31,3 +31,18 @@ DIVA shows whatever is in this folder as *Sample slides* the first time it start
 | `unsupported` | Ventana-1.bif | OpenSlide `Ventana/` (credit: PathAI) | CC0 |
 
 DIVA opens `Ventana-1.bif` too. Its folder is called `unsupported` because OpenSlide can't.
+
+## Mac demo and test downloads
+
+The [setup script](../../tools/setup_macos.sh) downloads the CC0 [CMU-1 small region](https://github.com/pathologyDIVA/DIVA-app/releases/download/v1.2.0/CMU-1-Small-Region.svs) from the upstream DIVA release.
+
+The optional `--samples` switch uses public mirrors of the scanner files listed above. See [WSI test data](https://huggingface.co/datasets/erikgabr/wsi-testdata), [Neurodesk's OpenSlide collection](https://huggingface.co/datasets/neurodeskorg/webapps/tree/main/openslide) and the [NiiVue slide catalog](https://niivue.com/docs/gallery/demo-ext-tile/). [The download manifest](../../tools/macos_samples.json) gives each source path and SHA-256 digest. The original credits and licenses still apply.
+
+When the two original OME-TIFF downloads are absent, the Mac setup builds distinct five-level test pyramids locally from fields of the following scans.
+
+| Local OME-TIFF | Source | Credit and terms |
+| --- | --- | --- |
+| `Leica-1.scn.ome.tiff` | `Leica-1.scn` | Yves Sucaet, free to use and distribute |
+| `Hamamatsu-2.ndpi.ome.tiff` | `Hamamatsu-2.ndpi` | Hamamatsu, CC0 |
+
+These conversions exercise OME-TIFF reading, tiled and strip-based pyramid levels, slide magnification and rendering. They do not establish compatibility with the OME Consortium's two specific files. The tests prefer those originals when present.

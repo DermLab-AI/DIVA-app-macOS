@@ -175,7 +175,8 @@ class PhenotypeCheck(unittest.TestCase):
         self.assertEqual(len(errors), 1)
         self.assertTrue(errors[0].startswith("No separate labeled slides"))
 
-    def test_training_refuses_the_cpu_if_pytorch_cannot_run_on_the_gpu(self):
+    @patch.object(torch.backends.mps, "is_available", return_value=False)
+    def test_training_refuses_the_cpu_if_pytorch_cannot_run_on_the_gpu(self, _mps):
         with patch.object(torch.cuda, "is_available", return_value=True), \
                 patch.object(p, "network", side_effect=RuntimeError("test GPU probe failure")), \
                 patch.object(phenotype_worker, "_send") as event, \
@@ -193,7 +194,11 @@ class PhenotypeCheck(unittest.TestCase):
         from workbench import deep_train
 
         with tempfile.TemporaryDirectory() as folder:
-            done = subprocess.run([sys.executable, deep_train.__file__, folder, str(Path(folder) / "d.onnx"), "1"],
+            # Explicitly simulate an unavailable GPU even on a Mac with a working Metal device.
+            no_gpu = ("import sys, torch, runpy; sys.argv.pop(0); "
+                      "torch.backends.mps.is_available = torch.cuda.is_available = lambda: False; "
+                      "runpy.run_path(sys.argv[0], run_name='__main__')")
+            done = subprocess.run([sys.executable, "-c", no_gpu, deep_train.__file__, folder, str(Path(folder) / "d.onnx"), "1"],
                                   capture_output=True, text=True, timeout=120)
         self.assertEqual(done.returncode, 4)
         self.assertIn(deep_train.NO_CUDA, done.stderr)

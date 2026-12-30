@@ -48,11 +48,12 @@ def python():
     return str(p) if p.exists() else None
 
 
+MAC = sys.platform == 'darwin'
 _own = None
 
 
 def ready():
-    """PyTorch with CUDA is here: the training environment, or DIVA's own PyTorch when that has CUDA."""
+    """Training uses Apple Metal on macOS and CUDA on Windows."""
     global _own
     if python():
         return True
@@ -60,7 +61,11 @@ def ready():
         import importlib.util
         spec = importlib.util.find_spec("torch")
         lib = Path(spec.origin).parent / "lib" if spec and spec.origin else None
-        _own = bool(lib and any(lib.glob("*torch_cuda*")))
+        if MAC and lib:
+            import torch
+            _own = torch.backends.mps.is_available()
+        else:
+            _own = bool(lib and any(lib.glob("*torch_cuda*")))
     return _own
 
 
@@ -73,6 +78,8 @@ def missing():
     """Why this computer can't train the KINDS yet (None when it can)."""
     if ready():
         return None
+    if MAC:
+        return "Training needs PyTorch with Apple Metal support"
     return "Finish the one-time setup" if nvidia() else "Training needs an NVIDIA graphics card"
 
 
@@ -278,7 +285,7 @@ class ToolsBox(QFrame):
         need = kind in KINDS and not ready()
         self.setVisible(need or self.job is not None)
         if need and self.job is None and not nvidia():
-            self.title.setText("Needs an NVIDIA graphics card")
+            self.title.setText(missing())
             self.about.setText("This computer can run the model, but not train it." if trained else
                                "This computer can't train this type of model.")
             self.btn.hide()
