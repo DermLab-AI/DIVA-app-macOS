@@ -4,7 +4,9 @@ Icons are SVGs recolored at load time, so every icon shares the same grid,
 stroke weight and corner style. Use `icon()` for buttons (normal, hover and
 checked colors) and `pixmap()` for a single color.
 """
+# Modified for the macOS port to load the Finder icon and theme-specific logos.
 import os
+import sys
 import tempfile
 from functools import lru_cache
 from pathlib import Path
@@ -14,6 +16,7 @@ from PySide6.QtGui import QColor, QIcon, QPainter, QPixmap
 from PySide6.QtSvg import QSvgRenderer
 
 from . import theme
+from .branding import MAC_BRAND, MAC_ICON
 
 ICON_DIR = Path(__file__).parent / "assets" / "icons"
 STROKE = "1.75"   # Lucide's default is 2; slightly finer reads better at 16-18 px
@@ -169,6 +172,8 @@ def app_icon():
     large in the tile, so it stays clear at 16-48 px), the wordmark on a tile (emblem.png) at large ones
     (128 px and up, e.g. Alt+Tab's big icons). Every size Windows asks for at 100-225 % scaling is there (36 px
     included), so Windows never resizes one itself."""
+    if sys.platform == "darwin":
+        return QIcon(str(MAC_ICON))
     small = QPixmap(str(BRAND_DIR / "mark-small.png"))
     big = QPixmap(str(BRAND_DIR / "emblem.png"))
     ic = QIcon()
@@ -178,11 +183,14 @@ def app_icon():
     return ic
 
 
-def wordmark(width):
-    """The still wordmark (DIVA, the star in the A) as a crisp pixmap `width` px wide."""
-    src = QPixmap(str(BRAND_DIR / "wordmark.png"))
-    pm = src.scaledToWidth(width * 2, Qt.SmoothTransformation)
-    pm.setDevicePixelRatio(2)
+def wordmark(width, scale=2):
+    """Render the macOS artwork for the current theme, or the original desktop wordmark."""
+    if sys.platform == "darwin":
+        src = QPixmap(str(MAC_BRAND / f"logo-{theme.MODE}.svg"))
+    else:
+        src = QPixmap(str(BRAND_DIR / "wordmark.png"))
+    pm = src.scaledToWidth(round(width * scale), Qt.SmoothTransformation)
+    pm.setDevicePixelRatio(scale)
     return pm
 
 

@@ -79,6 +79,13 @@ dpr = splash.devicePixelRatioF()
 check("... each frame is drawn at the screen's own pixels (no blurry or jagged rescaling)",
       splash.frame.width() == round(splash.LOGO * dpr) and splash.frame.devicePixelRatio() == dpr,
       (splash.frame.width(), splash.frame.devicePixelRatio(), dpr))
+# The macOS port holds the complete two-line mark after the DIVA animation.
+if sys.platform == "darwin":
+    from workbench import icons
+    expected = icons.wordmark(splash.LOGO, dpr)
+    check("the finished Mac splash shows the two-line Apple Silicon logo",
+          not expected.isNull() and splash.frame.toImage() == expected.toImage()
+          and abs(splash.frame.height() / dpr - splash.LOGO_H) <= 1)
 if shots is not None:
     splash.grab().save(str(shots / "splash_finished_intro.png"))
 

@@ -13,7 +13,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT))
 from tools.installer import build as common
-from workbench.branding import APP_VERSION
+from workbench.branding import APP_VERSION, MAC_ICON
 
 BASE = ROOT / "build/macos"
 CPY = BASE / "python/cpython-3.14.7-macos-aarch64-none"
@@ -107,7 +107,7 @@ build_time_vars = {key: value.replace("@DIVA_RUNTIME@", sys.base_prefix)
                                        "workbench/assets/models/torch/hub/checkpoints/depth-save.pth",
                                        "workbench/assets/models/torch/hub/checkpoints/disk_lightglue_v0-1_arxiv-pth"]:
         copy(ROOT / rel, SOURCE / rel)
-    with Image.open(ROOT / "workbench/assets/brand/emblem.png") as icon:
+    with Image.open(MAC_ICON) as icon:
         icon.save(RES / "DIVA.icns", format="ICNS")
     info = dict(CFBundleName="DIVA", CFBundleDisplayName="DIVA", CFBundleExecutable="DIVA",
                 CFBundleIdentifier="org.pathologydiva.workbench", CFBundleIconFile="DIVA.icns",

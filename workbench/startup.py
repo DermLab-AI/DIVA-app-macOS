@@ -6,6 +6,7 @@ animation and moves the bar. How long each stage took is
 remembered (QSettings "startup/seconds"), so next time the bar moves in step with the real wait.
 Also here, because they must run before the QApplication is made: the taskbar identity and the GPU choice.
 """
+# Modified for the macOS port to show the DermLab and Apple Silicon artwork.
 import ctypes
 import gc
 import importlib
@@ -145,7 +146,10 @@ class Splash(QWidget):
     what is loading and a thin progress bar."""
     W, H = 420, 300
     MARGIN = 32
-    LOGO, LOGO_H, LOGO_Y, TEXT_Y = 300, 84, 58, 192      # the wordmark's width and height, where it and the name sit
+    TEXT_Y = 192
+    # Reserve the full two-line mark on Mac. The animated DIVA fills its upper left.
+    LOGO, LOGO_H, LOGO_Y = (330, 108, 46) if sys.platform == "darwin" else (300, 84, 58)
+    INTRO_WIDTH = round(LOGO * 1229 / 1748) if sys.platform == "darwin" else LOGO
 
     def __init__(self):
         super().__init__(None, Qt.SplashScreen | Qt.FramelessWindowHint)
@@ -155,12 +159,13 @@ class Splash(QWidget):
         self.text, self.value = "Starting…", 0.0
         self.frame = None                       # the current animation frame, scaled for the screen
         self.done = False                       # the animation reached its last frame
+        self.mac_logo = icons.wordmark(self.LOGO, self.devicePixelRatioF()) if sys.platform == "darwin" else None
         self.movie = QMovie(str(INTRO), QByteArray(), self)
         self.movie.setCacheMode(QMovie.CacheNone)
         self.movie.frameChanged.connect(self._frame)
         if not self.movie.isValid():            # no animation: the still wordmark
             self.done = True
-            self.frame = icons.wordmark(self.LOGO)
+            self.frame = self.mac_logo if self.mac_logo is not None else icons.wordmark(self.LOGO)
         scr = QGuiApplication.primaryScreen()
         if scr is not None:
             self.move(scr.availableGeometry().center() - self.rect().center())
@@ -175,11 +180,13 @@ class Splash(QWidget):
     def _frame(self, n):
         """Each frame is scaled once, smoothly, to the screen's own pixels (drawing it then needs no scaling)."""
         dpr = self.devicePixelRatioF()
-        pm = self.movie.currentPixmap().scaledToWidth(round(self.LOGO * dpr), Qt.SmoothTransformation)
+        pm = self.movie.currentPixmap().scaledToWidth(round(self.INTRO_WIDTH * dpr), Qt.SmoothTransformation)
         pm.setDevicePixelRatio(dpr)
         self.frame = pm
         if n >= self.movie.frameCount() - 1:    # play once, then hold the finished emblem
             self.movie.setPaused(True)
+            if self.mac_logo is not None:
+                self.frame = self.mac_logo
             self.done = True
         self.update(self._logo_rect())
 
@@ -205,7 +212,15 @@ class Splash(QWidget):
 
         if self.frame is not None:
             r = self._logo_rect()
-            p.drawPixmap(r.topLeft(), self.frame)       # (the frames are transparent: drawn over the card)
+            p.drawPixmap(r.topLeft(), self.frame)
+            if self.mac_logo is not None and not self.done:
+                # Fade in the DermLab mark and subtitle as the star finishes drawing.
+                remaining = self.movie.frameCount() - 1 - self.movie.currentFrameNumber()
+                if 0 < remaining < 10:
+                    p.save()
+                    p.setOpacity(1 - remaining / 10)
+                    p.drawPixmap(r.topLeft(), self.mac_logo)
+                    p.restore()
         p.setPen(QColor(theme.TEXT_DIM))
         p.setFont(theme.font(12))
         p.drawText(QRectF(0, self.TEXT_Y, self.W, 20), Qt.AlignCenter, APP_FULL_NAME)
