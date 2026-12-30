@@ -1,0 +1,186 @@
+{
+  "CMU-1-Saved-1_2.zip": [
+    "neurodesk/openslide/Mirax/CMU-1-Saved-1_2.zip",
+    "4c6067e2950855986058648f1241c6c0c73d8a6dd0ec872e391e3d0531159e0c"
+  ],
+  "dicom/3DHISTECH-1/000001.dcm": [
+    "wsi/dicom/3DHISTECH-1/000001.dcm",
+    "fc89d375687ae95dd387864d88b139c7364e8589ce972b2f2b39e5c424f39be5"
+  ],
+  "dicom/3DHISTECH-1/000002.dcm": [
+    "wsi/dicom/3DHISTECH-1/000002.dcm",
+    "ba63085d29465710c52391f4cb6b5895e3765b2fada0c32d8d0e7faf0e68842c"
+  ],
+  "dicom/3DHISTECH-1/000003.dcm": [
+    "wsi/dicom/3DHISTECH-1/000003.dcm",
+    "f631fe7d1817ae732aaf650ed575c73b505dbe3c1da12410cf6eba0c7439d95f"
+  ],
+  "dicom/3DHISTECH-1/000004.dcm": [
+    "wsi/dicom/3DHISTECH-1/000004.dcm",
+    "4e62f7f3b3a71f3720e88904bbd35cc46aa2f1fb5bb458ddf95a876e83d33233"
+  ],
+  "dicom/3DHISTECH-1/000005.dcm": [
+    "wsi/dicom/3DHISTECH-1/000005.dcm",
+    "6c81c78d0f0220397746ede19b354fd5ea8081af5f65ed01abb3c626c5780a96"
+  ],
+  "dicom/3DHISTECH-1/000006.dcm": [
+    "wsi/dicom/3DHISTECH-1/000006.dcm",
+    "29cbc3b8f6cfb2c19ffbe1531051be8b459a49bded2ea6f1bf25503a41926e0b"
+  ],
+  "dicom/3DHISTECH-1/000007.dcm": [
+    "wsi/dicom/3DHISTECH-1/000007.dcm",
+    "5d4a6c129d4fcbac824659bb301de15481a728bb632d650f4066a05488b202b6"
+  ],
+  "dicom/3DHISTECH-1/000008.dcm": [
+    "wsi/dicom/3DHISTECH-1/000008.dcm",
+    "ad2591e09f61fe119dceec5c619d9dfdfc73eb196ff8b852c2661854a86555c2"
+  ],
+  "dicom/3DHISTECH-1/000009.dcm": [
+    "wsi/dicom/3DHISTECH-1/000009.dcm",
+    "e12a5b4819dfb984c8701cdeec85a20ef27031d2593bba71023485ecb62f0925"
+  ],
+  "dicom/3DHISTECH-1/000010.dcm": [
+    "wsi/dicom/3DHISTECH-1/000010.dcm",
+    "3219815e3d14c4d8fe694bc3602d7cd821133efdaf9adb2fbe7ce60e96c9c404"
+  ],
+  "dicom/3DHISTECH-1/000011.dcm": [
+    "wsi/dicom/3DHISTECH-1/000011.dcm",
+    "5ea855d2eb66b0d11dbfa3d4517a60e72a30e2dbd63288602fa9852309a785ce"
+  ],
+  "dicom/3DHISTECH-1/000012.dcm": [
+    "wsi/dicom/3DHISTECH-1/000012.dcm",
+    "853c4f226e1b3a17dc36ba0d6f021641534da8886158d2a1c047c4298c9f993e"
+  ],
+  "dicom/3DHISTECH-1/000013.dcm": [
+    "wsi/dicom/3DHISTECH-1/000013.dcm",
+    "78dd739146225de7905b4b22c5c8f2489c9ca9686ab2627a042d95c36b166c2a"
+  ],
+  "dicom/3DHISTECH-1/000014.dcm": [
+    "wsi/dicom/3DHISTECH-1/000014.dcm",
+    "2aad7d79f4ab131534a5604e458799e91ede727b0a62ced23939589844b8b6e5"
+  ],
+  "dicom/Hamamatsu-2/A1 - 2026-05-29 10.08.06.1.dcm": [
+    "wsi/dicom/Hamamatsu-2/A1 - 2026-05-29 10.08.06.1.dcm",
+    "5a883359b4d684f1532ae0ca08357a2b9fcb3fa662b01ea39214a02284520e8b"
+  ],
+  "dicom/Hamamatsu-2/A1 - 2026-05-29 10.08.06.2.dcm": [
+    "wsi/dicom/Hamamatsu-2/A1 - 2026-05-29 10.08.06.2.dcm",
+    "81691b651af3ebc959c3ced10ca6fe197fa08357ceebfbdba4f235b7d63e6f2b"
+  ],
+  "dicom/Hamamatsu-2/A1 - 2026-05-29 10.08.06.3.dcm": [
+    "wsi/dicom/Hamamatsu-2/A1 - 2026-05-29 10.08.06.3.dcm",
+    "b6f28bdfc479511c2f385563c70aeb8252ffd26cded51a7564328d9b7bbaf0d4"
+  ],
+  "dicom/Hamamatsu-2/A1 - 2026-05-29 10.08.06.4.dcm": [
+    "wsi/dicom/Hamamatsu-2/A1 - 2026-05-29 10.08.06.4.dcm",
+    "426c6d34b146db00a06a361ec70c6d75ccfa53457341ba6098f2aa3e61c07f32"
+  ],
+  "dicom/Hamamatsu-2/A1 - 2026-05-29 10.08.06.5.dcm": [
+    "wsi/dicom/Hamamatsu-2/A1 - 2026-05-29 10.08.06.5.dcm",
+    "a4041247948d0ce392ab7092bc18ec6a443888fd68d09ebc1ff7faaab93403fb"
+  ],
+  "dicom/Hamamatsu-2/A1 - 2026-05-29 10.08.06.6.dcm": [
+    "wsi/dicom/Hamamatsu-2/A1 - 2026-05-29 10.08.06.6.dcm",
+    "c8ea3ccb3f089584065a8f8d249bb4ded38ecabaca3fb10c85bdf7ff9dbd6fa6"
+  ],
+  "dicom/Hamamatsu-2/A1 - 2026-05-29 10.08.06.7.dcm": [
+    "wsi/dicom/Hamamatsu-2/A1 - 2026-05-29 10.08.06.7.dcm",
+    "ddfbc65094ca5b73fe6cc6729b47a3dccf7990c6477fcbd442478c971814cc0d"
+  ],
+  "dicom/Hamamatsu-2/A1 - 2026-05-29 10.08.06.8.dcm": [
+    "wsi/dicom/Hamamatsu-2/A1 - 2026-05-29 10.08.06.8.dcm",
+    "b208c94c06beb0b95aa85969260a7d1b5493a949d1f5a5278f930e36bdba1ebc"
+  ],
+  "dicom/Hamamatsu-2/A1 - 2026-05-29 10.08.06_label.dcm": [
+    "wsi/dicom/Hamamatsu-2/A1 - 2026-05-29 10.08.06_label.dcm",
+    "ee484bc5752f64e80912b63c283c8e695f9ec00949c43485cb849a86286504da"
+  ],
+  "dicom/Hamamatsu-2/A1 - 2026-05-29 10.08.06_slide.dcm": [
+    "wsi/dicom/Hamamatsu-2/A1 - 2026-05-29 10.08.06_slide.dcm",
+    "9bf5c2d18643c636c9f23e52d2caa5ce04f22bf7e2313b17640fd2f0e83b47de"
+  ],
+  "dicom/JP2K-33003-1-v2/0000.dcm": [
+    "niivue/0000.dcm",
+    "05c7adcaf562716f97817b4eff505762cd82999c3616f28c27e5af5599823a5b"
+  ],
+  "dicom/JP2K-33003-1-v2/0001.dcm": [
+    "niivue/0001.dcm",
+    "c2ffa90d44feabc77e4a25687ab93001b771df23e3c485727b332c294b784536"
+  ],
+  "dicom/JP2K-33003-1-v2/0002.dcm": [
+    "niivue/0002.dcm",
+    "575978b0667de505769fe9c30a88bf4730be27a95e0dcdc19f3baf71499d28e7"
+  ],
+  "dicom/JP2K-33003-1-v2/0003.dcm": [
+    "niivue/0003.dcm",
+    "40ea836d5243d1ab2e31e4bc40c5cc600545147b77843fc71f15cb0c6e305eca"
+  ],
+  "dicom/JP2K-33003-1-v2/0004.dcm": [
+    "niivue/0004.dcm",
+    "6a5e317f25b2929c1f82abb1c06ef308e0137f6117bd6b8575ea11e9bc4c1232"
+  ],
+  "dicom/JP2K-33003-1-v2/0005.dcm": [
+    "niivue/0005.dcm",
+    "d2a80bc9fe1eecabb97a1081fdcceb58e697b9c0cfa21cfc03dca61195fc8f17"
+  ],
+  "dicom/Leica-4/1.3.6.1.4.1.36533.116129230228107214763613716719238114924751.dcm": [
+    "wsi/dicom/Leica-4/1.3.6.1.4.1.36533.116129230228107214763613716719238114924751.dcm",
+    "8686256901b3403cb185a5c6253e1561b17cf1d13342a6bf8345c412d8c31c30"
+  ],
+  "dicom/Leica-4/1.3.6.1.4.1.36533.1881662823325113479691652532302192524914036.dcm": [
+    "wsi/dicom/Leica-4/1.3.6.1.4.1.36533.1881662823325113479691652532302192524914036.dcm",
+    "aee44c12b51d76ca5e63de681dd86490c6ccc572507fcf32e04241de105f57ec"
+  ],
+  "dicom/Leica-4/1.3.6.1.4.1.36533.21773233891171386611617621819013191107166.dcm": [
+    "wsi/dicom/Leica-4/1.3.6.1.4.1.36533.21773233891171386611617621819013191107166.dcm",
+    "334407908d16d629d3f0b2c7e782fdf223bcc3761ab23ec8d810922d50e205fc"
+  ],
+  "dicom/Leica-4/1.3.6.1.4.1.36533.2391938919943337319712912711949255392271.dcm": [
+    "wsi/dicom/Leica-4/1.3.6.1.4.1.36533.2391938919943337319712912711949255392271.dcm",
+    "d88f2d7dac3cd21122f71acaf8efcb25dcd22d940745c3543e56833f0d687702"
+  ],
+  "dicom/Leica-4/1.3.6.1.4.1.36533.2411761230176195652241589819186191207215116.dcm": [
+    "wsi/dicom/Leica-4/1.3.6.1.4.1.36533.2411761230176195652241589819186191207215116.dcm",
+    "953927614b4e7698f5fb8ff8a9da099010af205ed091e11c9ca3733db65f08c0"
+  ],
+  "dicom/Leica-4/1.3.6.1.4.1.36533.2642199142199497125516614013324167247234250.dcm": [
+    "wsi/dicom/Leica-4/1.3.6.1.4.1.36533.2642199142199497125516614013324167247234250.dcm",
+    "25c901e3556d2f78a88127b536ed9e7c8909e8eb6358db0e0891b7fc3ee112d0"
+  ],
+  "other-formats/CMU-1.ndpi": [
+    "wsi/ndpi/CMU-1/CMU-1.ndpi",
+    "edf4a1ccf395c7000ae93ad3b44c07d97043810e00be0c1d167dd09bbe436e46"
+  ],
+  "other-formats/CMU-1.tiff": [
+    "neurodesk/openslide/Generic-TIFF/CMU-1.tiff",
+    "73a7e89bc15576587c3d68e55d9bf92f09690280166240b48ff4b48230b13bcd"
+  ],
+  "other-formats/Hamamatsu-2.ndpi": [
+    "neurodesk/openslide/Hamamatsu/Hamamatsu-2.ndpi",
+    "76ae0bc685c177bf008ad9d8a5aa7af85df4f257bb328c654825b5d9a7868396"
+  ],
+  "other-formats/Leica-1.scn": [
+    "wsi/scn/scn1/Leica-1.scn",
+    "63a3c00fef5215497a9725cf19092a93f7f5ff855ce8561af74b087631831a97"
+  ],
+  "other-formats/Philips-1.tiff": [
+    "neurodesk/openslide/Philips-TIFF/Philips-1.tiff",
+    "f606e8ef726a42840a2e0d33d3ffcd1afe9ea52ff98ef0880502958c2a07fe3c"
+  ],
+  "svs/CMU-1.svs": [
+    "wsi/svs/CMU-1/CMU-1.svs",
+    "00a3d54482cd707abf254fe69dccc8d06b8ff757a1663f1290c23418c480eb30"
+  ],
+  "svs/CMU-3.svs": [
+    "neurodesk/openslide/Aperio/CMU-3.svs",
+    "fd52a0069a55bc3b0e50892f62e01e8c945109707797389cc1b877494ccece91"
+  ],
+  "svs/JP2K-33003-1.svs": [
+    "wsi/svs/JP2K-33003-1/JP2K-33003-1.svs",
+    "6205ccf75a8fa6c32df7c5c04b7377398971a490fb6b320d50d91f7ba6a0e6fd"
+  ],
+  "unsupported/Ventana-1.bif": [
+    "wsi/ventana_bif/Ventana-1/Ventana-1.bif",
+    "2eb05cd8f628c36408c3fde09beeeebaaae90181c4f840d5475ec7594bdcbbb6"
+  ]
+}

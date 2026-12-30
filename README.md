@@ -7,7 +7,9 @@
 
 # Pathology DIVA
 
-**The Pathology Digital Image Viewer & Analyzer:** a free, open-source Windows app for whole-slide pathology images. View,
+**Mac users** can follow the [Apple silicon setup and guided demo](docs/macOS.md). The download link below is the upstream Windows release.
+
+**The Pathology Digital Image Viewer & Analyzer:** a free, open-source desktop app for whole-slide pathology images. View,
 annotate and measure tissue, and train your own AI models. It all runs on your own computer, with no coding and no cloud.
 
 <p align="center"><b><a href="https://github.com/pathologyDIVA/DIVA-app/releases/latest">Download DIVA for Windows</a></b> &nbsp;·&nbsp; <a href="docs/user-guide.md">User guide</a></p>
@@ -86,7 +88,7 @@ sent anywhere unless you set up the assistant. See
 - [How DIVA works](docs/how-it-works.md): the methods behind each analysis, their limits and the papers to cite
 - [Third-party notices](THIRD_PARTY_NOTICES.md): everything DIVA is built on, with licenses
 
-## Run it from the source code
+## Run it from the source code on Windows
 
 You need [Python](https://www.python.org/downloads/) 3.14.10 or newer.
 

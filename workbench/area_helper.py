@@ -32,7 +32,7 @@ class _Helper:
         self.proc = subprocess.Popen(
             [sys.executable, "-m", "workbench.area_run_worker", str(IDLE_S)], cwd=Path(__file__).resolve().parents[1],
             env=env, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=self.errors, text=True, encoding="utf-8",
-            creationflags=subprocess.CREATE_NO_WINDOW)
+            creationflags=subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0)
         self.said = queue.Queue()
         threading.Thread(target=self._read, name="area-helper", daemon=True).start()
 

@@ -1,5 +1,6 @@
 """Branded dialogs and window chrome, replacing Qt's stock versions."""
 import ctypes
+import os
 import sys
 
 from PySide6.QtCore import QSettings, Qt
@@ -78,6 +79,8 @@ class AboutDialog(PanelDialog):
 # ---------------------------------------------------------------- preferences
 def settings():
     """DIVA's saved preferences (the registry on Windows, a .plist / .ini file elsewhere)."""
+    if os.environ.get("DIVA_DEMO") == "1" and os.environ.get("DIVA_DATA"):
+        return QSettings(os.path.join(os.environ["DIVA_DATA"], "preferences.ini"), QSettings.IniFormat)
     return QSettings(APP_NAME, APP_NAME)
 
 

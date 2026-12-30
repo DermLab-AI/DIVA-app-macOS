@@ -9,3 +9,11 @@ dist/
 # public test slides are large and keep their own licenses; only the list of sources is tracked
 data/sample-slides/*
 !data/sample-slides/SOURCES.md
+
+# Local Mac launchers, demo data, and downloaded model weights
+/.local/
+/DIVA.app/
+/DIVA Demo.app/
+/workbench/assets/models/torch/
+/workbench/assets/models/distillpath-is16-hopt0.onnx
+.DS_Store

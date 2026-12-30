@@ -106,6 +106,9 @@ check("the packages are requirements-train.txt's, PyTorch in that build",
 
 tt.ENV = TMP / ".venv-train"
 tt._own = False
+if tt.MAC:
+    check("the missing Mac backend is described as Apple Metal", "Apple Metal" in tt.missing())
+    tt.MAC = False  # exercise the Windows installer with its simulated GPUs below
 tt.TORCH_INDEX, tt.PYPI, tt.BIG = BASE + "/whl", BASE + "/simple", 1_000_000
 gpus = resources.gpus()
 resources._gpus = [(0, "NVIDIA GeForce RTX 4070", 12 << 30)]
@@ -195,7 +198,7 @@ install(("GeForce RTX 4070", (591, 10), 8.9))
 fr = [f for t, f in seen if t.startswith("Downloading ") and f >= 0]
 check("installing: the download's progress rises to its end", len(fr) > 3 and fr == sorted(fr) and fr[-1] > 0.95, fr[-3:])
 check("installed: the environment is there with PyTorch in it, the unfinished copy gone", tt.python() is not None
-      and (tt.ENV / "Lib" / "site-packages" / "torch").exists() and not part.exists(), said)
+      and any(tt.ENV.glob("**/site-packages/torch/__init__.py")) and not part.exists(), said)
 check("... said, the box gone, training uses it", len(said) == 1 and said[0].startswith("Setup finished") and not box.isVisible()
       and tissue_model.train_python() == tt.python() and tt.missing() is None, said)
 

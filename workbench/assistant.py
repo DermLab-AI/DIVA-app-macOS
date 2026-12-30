@@ -9,9 +9,10 @@ question, is cached and costs about a tenth after the first question), every oth
 chat request (OpenAI, Gemini, Mistral, or a Custom address, a server on this computer included). An LLM on this
 computer reads far less at once, so it gets only the parts of the documentation that match the question.
 
-API keys are kept in Windows Credential Manager, never in a file or the settings."""
+API keys are kept in macOS Keychain or Windows Credential Manager, never in a file or the settings."""
 
 import base64
+import os
 import ctypes
 import json
 import re
@@ -123,7 +124,25 @@ def _advapi():
     return a
 
 
+def _keychain(action, provider, *args):
+    from keyring.backends.macOS import Keyring
+    from keyring.errors import KeyringError
+    try:
+        store = Keyring()
+        service = APP_NAME + (" Demo assistant" if os.environ.get("DIVA_DEMO") == "1" else " assistant")
+        if action == "delete_password" and store.get_password(service, provider) is None:
+            return
+        return getattr(store, action)(service, provider, *args)
+    except KeyringError as e:
+        raise OSError("Could not access macOS Keychain") from e
+
+
 def read_key(provider):
+    if sys.platform == "darwin":
+        try:
+            return _keychain("get_password", provider)
+        except OSError:
+            return None
     a = _advapi()
     if a is None:
         return None
@@ -147,6 +166,8 @@ def read_key(provider):
 
 
 def save_key(provider, key):
+    if sys.platform == "darwin":
+        return _keychain("set_password", provider, key)
     a = _advapi()
     if a is None:
         raise OSError("Keys are kept in Windows Credential Manager")
@@ -160,6 +181,8 @@ def save_key(provider, key):
 
 
 def forget_key(provider):
+    if sys.platform == "darwin":
+        return _keychain("delete_password", provider)
     a = _advapi()
     if a is not None:
         a.CredDeleteW(_target(provider), _CRED_TYPE_GENERIC, 0)
@@ -491,7 +514,7 @@ class PrefsSection(QWidget):
         self.address.setToolTip("Address\nWhere the requests go; filled in for each provider")
         self.key = QLineEdit()
         self.key.setEchoMode(QLineEdit.Password)
-        self.key.setToolTip("API key\nKept in Windows Credential Manager")
+        self.key.setToolTip("API key\nKept in " + ("macOS Keychain" if sys.platform == "darwin" else "Windows Credential Manager"))
         self.forget = button("Forget key")
         self.forget.setToolTip("Forget key\nRemove this provider's saved key")
         self.forget.clicked.connect(self._forget)
@@ -532,7 +555,12 @@ class PrefsSection(QWidget):
         self._show(name)
 
     def _forget(self):
-        forget_key(self._shown)
+        try:
+            forget_key(self._shown)
+        except OSError as e:
+            from PySide6.QtWidgets import QMessageBox
+            QMessageBox.warning(self, "Could not remove the saved key", str(e))
+            return
         self._edits.pop(self._shown, None)
         self._show(self._shown)
 

@@ -192,8 +192,10 @@ box = QMessageBox(QMessageBox.Warning, "Not much memory free", "Only 1 GB is fre
 m0 = len(text())
 box.show(); wait(80); box.close(); wait(50)
 got = lines_since(m0)
-check("a message box opened (with its text) and closed", "[window] opened 'Not much memory free': Only 1 GB is free"
-      in got and "[window] closed 'Not much memory free'" in got, got)
+# On macOS QMessageBox ignores the title (the system shows the app name).
+title = box.windowTitle() if sys.platform == "darwin" else "Not much memory free"
+check("a message box opened (with its text) and closed", f"[window] opened '{title}': Only 1 GB is free"
+      in got and f"[window] closed '{title}'" in got, got)
 
 # errors: in an interface slot and in a worker thread (their usual printout goes to a buffer here)
 real_err = sys.stderr

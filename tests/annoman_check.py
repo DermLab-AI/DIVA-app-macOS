@@ -168,6 +168,13 @@ dlg.close()
 # nothing); once it opens they get its real size and pixel size
 C = next((s for s in by_name.values() if s.name.endswith(".svs") and s not in (A, B) and s._osr is None), None)
 if C is None:
+    # A fast thumbnail loader may have opened all the SVS handles. Use a fresh
+    # reader for the same library image, with no metadata loaded yet.
+    from workbench.slides import RealSlide
+    source = next((s for s in by_name.values() if s.name.endswith(".svs") and s not in (A, B)), None)
+    if source is not None:
+        C = RealSlide(source.path)
+if C is None:
     check("an unopened slide to try (another .svs in the library)", False, sorted(by_name))
 else:
     dc = win.annotation_doc(C)

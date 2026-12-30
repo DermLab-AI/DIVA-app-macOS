@@ -569,11 +569,10 @@ class AlignHost:
         names = [a["slides"][i]["name"] for i in which]
 
         def open_folder(_j):
-            import os
-            try:
-                os.startfile(str(folder))
-            except OSError as e:
-                w.notify(f"Can't open {folder}: {e}")
+            from PySide6.QtCore import QUrl
+            from PySide6.QtGui import QDesktopServices
+            if not QDesktopServices.openUrl(QUrl.fromLocalFile(str(folder))):
+                w.notify(f"Can't open {folder}")
         w.queue_job("export", f"Export {n} aligned image{'s' * (n != 1)}", names,
                     lambda: self._launch_export(a, data, folder, which, mpx), cancel=self.cancel, steps=names,
                     open_result=open_folder,

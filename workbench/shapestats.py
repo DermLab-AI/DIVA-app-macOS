@@ -91,7 +91,10 @@ def _rectangle(g):
     """The long and short sides of each shape's smallest rotated bounding rectangle."""
     n = len(g)
     length, width = np.zeros(n), np.zeros(n)
-    rect = shapely.minimum_rotated_rectangle(g)
+    # GEOS can set FE_INVALID for degenerate components. The coordinate
+    # count below already handles points and lines without a rectangle.
+    with np.errstate(invalid="ignore"):
+        rect = shapely.minimum_rotated_rectangle(g)
     xy, idx = shapely.get_coordinates(rect, return_index=True)
     counts = np.bincount(idx, minlength=n)
     ok = counts == 5                                  # (a point or a line has no rectangle)

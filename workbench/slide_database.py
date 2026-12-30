@@ -1,5 +1,6 @@
 """The slide database (left panel): folders, the slide list with thumbnails, sorting, search, menus."""
 
+import sys
 from pathlib import Path
 
 from PySide6.QtCore import QEvent, QItemSelectionModel, QPoint, QPointF, QRect, QRectF, QSize, QTimer, Qt, Signal
@@ -937,7 +938,7 @@ class SlideDatabase(QWidget):
             ("Move to folder", folder_entries(self.move_slides)),
             ("Copy to folder", folder_entries(self.copy_slides)),
             ("Copy path", lambda: self._copy_paths(sel)),
-            ("Show in Explorer", lambda: self._show_in_explorer(sel[0]), one),
+            ("Show in Finder" if sys.platform == "darwin" else "Show in Explorer", lambda: self._show_in_explorer(sel[0]), one),
             ("Rename…", (lambda: self.rename_slide(sel[0])) if lib else None, one),
             None,
             ("Manage annotations…", lambda: self.manageAnnotations.emit(list(sel))),
@@ -1159,18 +1160,12 @@ class SlideDatabase(QWidget):
         self.message.emit("Copied the file path" + ("s" if len(slides) > 1 else ""))
 
     def _show_in_explorer(self, slide):
-        import subprocess
-        import sys
+        from .exports import show_in_explorer
         p = Path(slide.path)
         if not p.exists():
             self.message.emit(f"Can't find {p}")
             return
-        if sys.platform == "win32":
-            subprocess.Popen(["explorer", "/select,", str(p)])
-        else:
-            from PySide6.QtCore import QUrl
-            from PySide6.QtGui import QDesktopServices
-            QDesktopServices.openUrl(QUrl.fromLocalFile(str(p.parent)))
+        show_in_explorer([p])
 
     def select_folder(self, path):
         """Select a folder by its path of names, e.g. ["CD8 immunotherapy cohort", "Responders"]."""

@@ -333,6 +333,16 @@ def _snapshot():
     out = {"t": time.perf_counter(), "threads": {}, "proc": None, "busy": None, "all": None, "faults": None,
            "drive": _drive()}
     ths = {t.native_id: t.name for t in threading.enumerate() if t.native_id is not None}
+    if sys.platform == "darwin":
+        import resource
+        import psutil
+        # macOS can reuse its aggregate CPU reading across short strokes.
+        # The per-core counters update independently.
+        cores = psutil.cpu_times(percpu=True)
+        total = sum(map(sum, cores))
+        usage = resource.getrusage(resource.RUSAGE_SELF)
+        out.update(proc=time.process_time(), busy=total - sum(c.idle for c in cores), all=total,
+                   faults=usage.ru_minflt + usage.ru_majflt)
     if os.name != "nt":
         out["threads"] = {n: (name, None) for n, name in ths.items()}
         return out
@@ -428,7 +438,7 @@ def _usage(a, b, me=None, me_secs=None):
             rows.append((dt, name))
     if me is not None and me_secs is not None and not any(p.startswith("this thread") for p in parts):
         py += me_secs                                   # it ended before the second snapshot: from its handle
-        parts.append(f"this thread {me_secs:.1f} s of processor in {wall:.1f} s (it has ended)")
+        parts.append(f"this thread {me_secs:.1f} s of processor in {wall:.1f} s")
     rows.sort(reverse=True)
     if rows:
         parts.append("other threads: " + ", ".join(f"{n} {dt:.1f} s" for dt, n in rows[:5]))
@@ -478,11 +488,12 @@ class _Watchdog:
             self.watches[self.count] = w
             return self.count
 
-    def done(self, token):
+    def done(self, token, thread_secs=None):
         with self.lock:
             w = self.watches.pop(token, None)
         if w is None:
             return None
+        w["thread_secs"] = thread_secs
         secs = time.perf_counter() - w["t0"]
         try:
             return None if secs < w["limit"] else self._summary(w, secs)
@@ -495,7 +506,7 @@ class _Watchdog:
         held = f"; the watchdog itself held up {w['held']:.1f} s (native code holding Python's lock)" \
             if w["held"] >= 0.2 else ""
         c0, c1 = w.get("cpu0"), _thread_secs(w.get("handle"))
-        me_secs = max(0.0, c1 - c0) if c0 is not None and c1 is not None else None
+        me_secs = max(0.0, c1 - c0) if c0 is not None and c1 is not None else w.get("thread_secs")
         return (f"{w['name']}: {secs:.1f} s; where ({w['n']} samples): {where}; "
                 f"{_usage(w['snap'], _snapshot(), w['native'], me_secs)}{held}")
 
@@ -574,10 +585,10 @@ def watch(name, thread, limit):
     return _watchdog().watch(name, thread, limit)
 
 
-def watch_done(token):
+def watch_done(token, thread_secs=None):
     """Stop watching: the detail text (where it was, who used the processor) if it ran `limit` s or more, else
     None."""
-    return _watchdog().done(token)
+    return _watchdog().done(token, thread_secs)
 
 
 # ---------------------------------------------------------------- hooks

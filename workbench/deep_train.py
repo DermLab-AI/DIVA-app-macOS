@@ -1,6 +1,6 @@
 """Train a tissue classifier's deep decoder (a small U-Net-style network on the frozen encoder's feature maps plus
 the image itself), then export it to ONNX. Runs as its own process, in the training environment (.venv-train:
-PyTorch with CUDA; without a usable CUDA GPU it exits with code 4 and says so: no training on the processor). Only PyTorch, NumPy and
+PyTorch with CUDA or Apple Metal; without a usable GPU it exits with code 4 and says so: no training on the processor). Only PyTorch, NumPy and
 ONNX are needed; nothing else of DIVA is imported.
 
     python deep_train.py <folder> <decoder.onnx> <max steps> [<check crops> [<weights.pt>]]
@@ -41,7 +41,7 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-NO_CUDA = "Training needs an NVIDIA GPU with CUDA"
+NO_CUDA = ("Training needs Apple Metal (MPS)" if sys.platform == "darwin" else "Training needs an NVIDIA GPU with CUDA")
 BS = 8
 LR = 1e-3
 REPORT_S = float(os.environ.get("DIVA_DEEP_REPORT_S", 1.0))     # (tests set them shorter)
@@ -166,18 +166,19 @@ def main():
     n_check = int(sys.argv[4]) if len(sys.argv) > 4 and int(sys.argv[4]) > 0 else VAL_MAX
     init = sys.argv[5] if len(sys.argv) > 5 else None
     flag = lambda name: os.path.exists(os.path.join(folder, name))
-    # Training needs CUDA (no training on the processor): check this PyTorch build can really use the card.
+    # Verify the training device before waiting for the first crops.
     try:
-        if not torch.cuda.is_available():
-            raise RuntimeError("no CUDA device")
-        dev = torch.device("cuda")
+        backend = "mps" if sys.platform == "darwin" else "cuda"
+        if not (torch.backends.mps.is_available() if backend == "mps" else torch.cuda.is_available()):
+            raise RuntimeError(f"no {backend} device")
+        dev = torch.device(backend)
         (torch.ones(8, device=dev) * 2).sum().item()
     except Exception as e:
-        print(f"CUDA check failed: {e}", file=sys.stderr)
+        print(f"GPU check failed: {e}", file=sys.stderr)
         print(NO_CUDA, file=sys.stderr)
         sys.exit(4)
-    name = torch.cuda.get_device_name(dev)
-    say(device=f"GPU ({name}, CUDA)")
+    name = "Apple Metal, MPS" if dev.type == "mps" else f"{torch.cuda.get_device_name(dev)}, CUDA"
+    say(device=f"GPU ({name})")
     data = Crops()
     while True:                                       # the first crops
         data.poll(folder)

@@ -32,6 +32,10 @@ def names():
 
 
 def type_(text):
+    if sys.platform == "darwin":
+        # Activation can clear a selection. Establish focus before selecting the old query.
+        from _macos import activate
+        activate(S)
     S.setFocus()
     S.selectAll()
     QTest.keyClicks(S, text)
@@ -53,7 +57,7 @@ check("count badge shows matches of total", db.count.text() == f"{len(got)} of {
 type_("CMU svs")
 got = names()
 check("several words: slides matching all of them", got and all("cmu" in n.lower() and n.lower().endswith(".svs")
-                                                                 for n in got), got)
+                                                                 for n in got), (S.text(), got))
 
 type_("dicom")                                           # format / folder name, not in the file names
 got = names()

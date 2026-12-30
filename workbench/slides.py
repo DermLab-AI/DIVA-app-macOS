@@ -961,7 +961,7 @@ class _LamelleSlide:
         """A region of `level` (its pixels) as (w, h, BGRx array): lamelle writes BGRA, unscanned parts
         clear; those become the glass color (tilepaint, without the GIL)."""
         from .tilepaint import glass_under_clear
-        a = self.s.read(level, x0, y0, (w, h), format="bgra")
+        a = self.s.read(level=level, location=(x0, y0), size=(w, h), pixel_format="bgra")
         return w, h, glass_under_clear(a, background)
 
     def _mirax_source(self, level):
@@ -1026,8 +1026,8 @@ class _LamelleSlide:
         x0, y0 = math.floor(fx + 1e-6), math.floor(fy + 1e-6)
         dx, dy = max(0.0, fx - x0), max(0.0, fy - y0)
         if dx < 1e-6 and dy < 1e-6:                         # on a level pixel (always so at level 0)
-            return Image.fromarray(self.s.read(level, x0, y0, (w, h), format="rgba"), "RGBA")
-        a = self.s.read(level, x0, y0, (w + 1, h + 1), format="rgba")
+            return Image.fromarray(self.s.read(level=level, location=(x0, y0), size=(w, h), pixel_format="rgba"), "RGBA")
+        a = self.s.read(level=level, location=(x0, y0), size=(w + 1, h + 1), pixel_format="rgba")
         return Image.fromarray(_shift_rgba(a, dx, dy, w, h), "RGBA")
 
 

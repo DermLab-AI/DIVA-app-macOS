@@ -108,7 +108,11 @@ LOCAL = serve("127.0.0.1")                           # "on this computer" (Ollam
 try:
     REMOTE = serve("127.0.0.2")                      # stands in for a provider on the internet
 except OSError:
-    REMOTE = None
+    # macOS normally has only one loopback address. Give the remote stand-in a
+    # separate port and classify only this server as remote.
+    REMOTE = serve("127.0.0.1")
+    real_local = assistant.is_local
+    assistant.is_local = lambda address: not address.startswith(REMOTE + "/") and real_local(address)
 
 CONFIG = {}
 
@@ -123,10 +127,10 @@ use()
 
 # ---------------------------------------------------------------- the key in Credential Manager
 
-name = "Check (delete me)"
+name = f"Test key {os.getpid()}"
 assistant.forget_key(name)
 assistant.save_key(name, "sk-test-123")
-check("a key is kept in Windows Credential Manager and read back", assistant.read_key(name) == "sk-test-123")
+check("a key is kept in the system credential store and read back", assistant.read_key(name) == "sk-test-123")
 assistant.forget_key(name)
 check("Forget key removes it", assistant.read_key(name) is None)
 

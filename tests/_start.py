@@ -24,3 +24,15 @@ def open_model(win):
     tab.new_model("quick")
     tab._finish_rename()
     return tab.model
+
+
+def ome_sample(number):
+    """Prefer the original OME files. The local conversions retain their source names."""
+    from workbench.slides import SAMPLE_DIR
+    original = f"Leica-{number}.ome.tiff"
+    alternative = {1: "Leica-1.scn.ome.tiff", 2: "Hamamatsu-2.ndpi.ome.tiff"}[number]
+    folder = SAMPLE_DIR / "ome-tiff"
+    if not (folder / original).exists() and (folder / alternative).exists():
+        print(f"OME fixture {number} uses {alternative} (converted locally)", flush=True)
+        return alternative
+    return original

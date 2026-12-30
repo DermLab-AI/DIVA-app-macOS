@@ -3,6 +3,7 @@ argv: project root."""
 import os, sys, time, random
 from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, sys.argv[1])
+from _start import ome_sample
 import os as _os  # noqa: E402
 import tempfile as _tempfile  # noqa: E402
 if not _os.environ.get("DIVA_DATA"):               # never the person's own data (Documents/DIVA)
@@ -34,7 +35,7 @@ def old_tile(sl, level, col, row):
     return w, h, out.tobytes()
 
 
-for name in ("Leica-1.ome.tiff", "Leica-2.ome.tiff"):
+for name in (ome_sample(1), ome_sample(2)):
     sl = wsi.RealSlide(os.path.join(root, name))
     osr = sl.open()
     t0 = time.perf_counter()

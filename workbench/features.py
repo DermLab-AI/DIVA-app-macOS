@@ -497,7 +497,8 @@ try:
     from numba import njit, prange
 except ImportError:                                    # pragma: no cover
     numba = None
-_F16 = np.arange(65536, dtype=np.uint32).astype(np.uint16).view(np.float16).astype(np.float32)
+with np.errstate(invalid="ignore"):  # the full bit table includes signaling NaNs
+    _F16 = np.arange(65536, dtype=np.uint32).astype(np.uint16).view(np.float16).astype(np.float32)
 
 if numba is not None:
     @njit(cache=True, nogil=True, parallel=True, fastmath=True)

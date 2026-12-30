@@ -6,6 +6,7 @@ import os, sys, tempfile, traceback
 os.environ["QT_QPA_PLATFORM"] = "offscreen"; os.environ["QT_SCALE_FACTOR"] = "2.25"
 os.environ["DIVA_DATA"] = tempfile.mkdtemp()
 sys.path.insert(0, sys.argv[1])
+from _start import ome_sample
 errors = []
 sys.excepthook = lambda *a: errors.append("".join(traceback.format_exception(*a)))
 from PySide6.QtCore import QEventLoop, QTimer, QPointF, QPoint, QRectF
@@ -49,7 +50,7 @@ def gaps():
 res = [("running at 225 %", abs(dpr - 2.25) < 1e-6, dpr)]
 worst = 0
 frames = 0
-for name in ("CMU-1.svs", "CMU-3.svs", "Leica-1.ome.tiff"):
+for name in ("CMU-1.svs", "CMU-3.svs", ome_sample(1)):
     sl = next((s for n in DATABASE for s in folder_slides(n) if s.name == name), None)
     if sl is None:
         continue

@@ -1,6 +1,8 @@
 # DIVA user guide
 
-DIVA is a Windows app for viewing digital pathology slides, marking them up and measuring what is in them.
+DIVA is a desktop app for viewing digital pathology slides, marking them up and measuring what is in them.
+
+On a Mac, use [the Apple silicon setup](macOS.md) for installation and the guided demo. In the Windows instructions below, use Command for Ctrl, Option for Alt, and Finder for Explorer. The Mac build trains with Apple Metal and uses the CPU for ONNX inference.
 
 To read what each analysis does and how, see [How DIVA works](how-it-works.md) (also in the **Help** menu).
 

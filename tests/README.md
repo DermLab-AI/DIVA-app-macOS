@@ -9,6 +9,8 @@ made on this computer).
 .venv\Scripts\python tests\run.py all                # everything, about 35 minutes
 ```
 
+On macOS, run `tools/setup_macos.sh --samples` once, then `.venv/bin/python tests/run.py all`. The Mac runner establishes focus within Qt for background tests. It scales the two large-window layout suites to fit smaller screens.
+
 While you work on a feature, run the suites for the parts it touches.
 
 - **Your data is safe.** Every suite uses a temporary data folder, never `Documents\DIVA`.
@@ -17,7 +19,7 @@ While you work on a feature, run the suites for the parts it touches.
 - **Leave the computer alone while they run.** Many suites open windows and use real mouse and key events. `run.py` keeps the
   screen on, because frame timings are wrong while it is off.
 - **Timing checks can fail on a busy computer.** Run the suite again before you treat it as a bug.
-- **Training suites** (`phenotype_ui`, parts of `livepreview`) need an NVIDIA card and the training tools.
+- **Training suites** (`phenotype_ui`, parts of `livepreview`) use Apple Metal on macOS or an NVIDIA card and the training tools on Windows.
 
 ## The suites
 
@@ -39,6 +41,7 @@ While you work on a feature, run the suites for the parts it touches.
 | `gcthread` | viewer | Python's memory cleanup stays on the interface thread |
 | `ome`, `direct`, `half`, `ndpi` | readers | DIVA's slide readers give the same pixels as the reference readers |
 | `mag` | readers | Magnification and pixel size of each sample slide |
+| `demo` | panels | The guided demo on the public CMU region, including jobs, overlays and reuse of saved runs |
 | `splash` | panels | The loading screen |
 | `db`, `search`, `sort`, `library`, `trash`, `slideid` | panels | The slide database: folders, search, sorting, Trash, slide IDs |
 | `empty`, `round5`, `annoman`, `hud`, `panel` | panels | The Label tab, the annotations window, toolbars and side panels |

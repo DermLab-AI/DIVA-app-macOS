@@ -67,7 +67,9 @@ job.cancel()
 job._run()
 check("a stopped job isn't logged as a failure", failed == ["Canceled"] and len(said("FAILED")) == n, failed)
 
-with patch.object(tm, "train_python", lambda: sys.executable):          # (no PyTorch there: the trainer stops)
+# Run the real trainer without site packages. It must fail even on a training-capable machine.
+start_process = tm.subprocess.Popen
+with patch.object(tm.subprocess, "Popen", lambda args, **kw: start_process([args[0], "-S", *args[1:]], **kw)):
     t = tm.DeepTrainer(2, 10, lambda d: None)
     try:
         t.result()
@@ -167,8 +169,9 @@ with tempfile.TemporaryDirectory() as d:
                     "import ctypes; ctypes.string_at(0)", sys.argv[1]],
                    env={**os.environ, "DIVA_DATA": d}, capture_output=True, timeout=60)
     t = next(Path(d, "logs").glob("*.log")).read_text(encoding="utf-8", errors="replace")
+    crash = "access violation" if sys.platform == "win32" else "Segmentation fault"
     check("a native crash right after a line: the line and the crash are both there",
-          "the last words" in t and "access violation" in t and t.index("the last words") < t.index("access violation"),
+          "the last words" in t and crash in t and t.index("the last words") < t.index(crash),
           t[-500:])
 
 # freezes, the start and the Live Preview: each says how long and why

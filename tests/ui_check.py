@@ -120,6 +120,8 @@ check("... several slides: the title and button say how many; what was picked la
       many.windowTitle() == "Analyze 2 slides" and many.ok.text() == "Run on 2 slides"
       and many.chosen()["name"] == m_old["name"], (many.windowTitle(), many.ok.text()))
 bar = win.menuWidget().findChild(QMenuBar)
+check("menu bar is visible and every menu has space", bar.isVisible()
+      and all(bar.rect().contains(bar.actionGeometry(a)) for a in bar.actions()))
 titles = [a.text() for a in bar.actions()]
 check("menu row: File, Edit, View, Analysis, Jobs, Help", titles == ["File", "Edit", "View", "Analysis", "Jobs", "Help"], titles)
 win.slides.list.clearSelection()
@@ -175,16 +177,20 @@ tabs = win.tools.tabs
 tabs.setCurrentIndex(1); wait(200)
 win.activateWindow(); wait(200)
 b = tr.add_class_btn
+if sys.platform == "darwin":
+    from _macos import activate
+    activate(b)
 b.setFocus(Qt.TabFocusReason); wait(150)
 check("Tab focus shows a ring on an icon button", b.hasFocus() and b.property("kbFocus") is True, (b.hasFocus(), b.property("kbFocus")))
 b.clearFocus(); wait(100)
 check("... gone when focus leaves", not b.property("kbFocus"))
-cb = tr.train_btn if tr.train_btn.isEnabled() else tr.preview_btn
+# Live Preview is hidden until the model has been trained. Click a visible control.
+cb = tr.classes_step.head
+check("the control for the mouse focus test is visible and enabled", cb.isVisible() and cb.isEnabled())
 win.activateWindow(); wait(150)
 QTest.mouseClick(cb, Qt.LeftButton); wait(200)
 check("a click's focus shows no ring", cb.hasFocus() and not cb.property("kbFocus"), (cb.hasFocus(), cb.property("kbFocus")))
-if cb.isCheckable() and cb.isChecked():
-    cb.click(); wait(200)
+cb.click(); wait(200)  # restore the fold
 cb.clearFocus()
 
 # ---- file dialogs remember their folder

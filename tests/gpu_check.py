@@ -12,6 +12,7 @@ import traceback
 from pathlib import Path
 
 sys.path.insert(0, sys.argv[1])
+from _start import ome_sample
 OUT = Path(sys.argv[2]) if len(sys.argv) > 2 else Path(tempfile.mkdtemp())
 OUT.mkdir(exist_ok=True)
 os.environ["DIVA_DATA"] = tempfile.mkdtemp(prefix="diva_gpu_")
@@ -152,7 +153,7 @@ print(f"pan: GPU frame prep median {med:.2f} ms, p95 {sorted(times)[int(len(time
 # ---- ICC switch, other slides, closing and reopening
 win.icc_button.setChecked(not win.icc_button.isChecked()); wait(300)
 win.icc_button.setChecked(not win.icc_button.isChecked()); wait(300)
-for name in ("CMU-3.svs", "Leica-1.ome.tiff", "3DHISTECH-1"):
+for name in ("CMU-3.svs", ome_sample(1), "3DHISTECH-1"):
     try:
         win.open_slide(slide(name)); wait(500); wsi.TILES.wait(); wait(200)
         check(f"{name}: drawn on the GPU without gaps", v.gpu_active() and gaps(gpu_frame()) == 0)
@@ -177,31 +178,37 @@ for _ in range(60):                                  # until the GPU has drawn i
         break
 wait(150)
 gw = v.viewport()
-# The check reads the screen (what the GPU really put there), so DIVA's window must be the one on it. Windows
-# doesn't let a background process come to the front while someone uses another window (the foreground lock):
-# the grab caught the window in front instead (5 Dec 2026). So: always-on-top for the grab (Windows' own call:
-# Qt's flag would rebuild the window and its GPU setup), and check the window at the viewer's center is DIVA's.
-import ctypes  # noqa: E402
-from ctypes import wintypes  # noqa: E402
-u32 = ctypes.windll.user32
-u32.SetWindowPos.argtypes = [wintypes.HWND, wintypes.HWND, ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_int,
-                             ctypes.c_uint]
-u32.WindowFromPoint.argtypes = [wintypes.POINT]
-u32.WindowFromPoint.restype = wintypes.HWND
-u32.GetAncestor.argtypes = [wintypes.HWND, ctypes.c_uint]
-u32.GetAncestor.restype = wintypes.HWND
-hwnd = int(win.winId())
-SWP_KEEP = 0x0001 | 0x0002 | 0x0010                  # no size, no move, no activation
-u32.SetWindowPos(hwnd, wintypes.HWND(-1), 0, 0, 0, 0, SWP_KEEP)        # HWND_TOPMOST
-wait(200)
-top_left = gw.mapToGlobal(QPoint(0, 0))
-mid = gw.mapToGlobal(gw.rect().center())
-k = gw.screen().devicePixelRatio()                   # Qt's points -> the screen's pixels (WindowFromPoint's)
-sg = gw.screen().geometry()
-hit = u32.WindowFromPoint(wintypes.POINT(int(sg.x() + (mid.x() - sg.x()) * k), int(sg.y() + (mid.y() - sg.y()) * k)))
-ours = bool(hit) and (u32.GetAncestor(hit, 2) or 0) == hwnd          # GA_ROOT
-shot = app.primaryScreen().grabWindow(0, top_left.x(), top_left.y(), gw.width(), gw.height()).toImage()
-u32.SetWindowPos(hwnd, wintypes.HWND(-2), 0, 0, 0, 0, SWP_KEEP)        # HWND_NOTOPMOST again
+if sys.platform == "darwin":
+    # The Metal layer is a sibling of the transparent viewport. QWidget.grab()
+    # alone only captures the transparent overlay. Read back the rendered GPU image.
+    shot = gpu_frame()
+    ours = True
+else:
+    # The check reads the screen (what the GPU really put there), so DIVA's window must be the one on it. Windows
+    # doesn't let a background process come to the front while someone uses another window (the foreground lock):
+    # the grab caught the window in front instead (5 Dec 2026). So: always-on-top for the grab (Windows' own call:
+    # Qt's flag would rebuild the window and its GPU setup), and check the window at the viewer's center is DIVA's.
+    import ctypes  # noqa: E402
+    from ctypes import wintypes  # noqa: E402
+    u32 = ctypes.windll.user32
+    u32.SetWindowPos.argtypes = [wintypes.HWND, wintypes.HWND, ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_int,
+                                 ctypes.c_uint]
+    u32.WindowFromPoint.argtypes = [wintypes.POINT]
+    u32.WindowFromPoint.restype = wintypes.HWND
+    u32.GetAncestor.argtypes = [wintypes.HWND, ctypes.c_uint]
+    u32.GetAncestor.restype = wintypes.HWND
+    hwnd = int(win.winId())
+    SWP_KEEP = 0x0001 | 0x0002 | 0x0010                  # no size, no move, no activation
+    u32.SetWindowPos(hwnd, wintypes.HWND(-1), 0, 0, 0, 0, SWP_KEEP)        # HWND_TOPMOST
+    wait(200)
+    top_left = gw.mapToGlobal(QPoint(0, 0))
+    mid = gw.mapToGlobal(gw.rect().center())
+    k = gw.screen().devicePixelRatio()                   # Qt's points -> the screen's pixels (WindowFromPoint's)
+    sg = gw.screen().geometry()
+    hit = u32.WindowFromPoint(wintypes.POINT(int(sg.x() + (mid.x() - sg.x()) * k), int(sg.y() + (mid.y() - sg.y()) * k)))
+    ours = bool(hit) and (u32.GetAncestor(hit, 2) or 0) == hwnd          # GA_ROOT
+    shot = app.primaryScreen().grabWindow(0, top_left.x(), top_left.y(), gw.width(), gw.height()).toImage()
+    u32.SetWindowPos(hwnd, wintypes.HWND(-2), 0, 0, 0, 0, SWP_KEEP)        # HWND_NOTOPMOST again
 shot.save(str(OUT / "screen_with_annotation.png"))
 centre = shot.pixelColor(shot.width() // 2, shot.height() // 2)
 if ours:

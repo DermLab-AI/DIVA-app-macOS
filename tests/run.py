@@ -18,7 +18,7 @@ GROUPS = {
     "annotations": ["store", "undo", "anno", "undo_app", "select", "lasso", "merge", "wand", "ruler", "shapes"],
     "viewer": ["gpu", "annogpu", "fps", "gcthread", "smooth", "real", "flicker", "gap", "mouse", "motion", "round3", "round4", "round6", "screenshot", "display", "link"],
     "readers": ["ome", "direct", "half", "mag", "ndpi"],
-    "panels": ["splash", "db", "search", "sort", "library", "slideid", "round5", "empty", "train", "joblog", "opening", "phenotype", "phenotype_ui", "training_tools", "livepreview", "nuclei", "detector", "hud", "minpiece", "review", "annoman", "sessionlog", "align", "jobs", "restart", "quantify", "spatial", "exports", "deadends", "trash", "undo", "pan", "assistant", "panel", "rename", "theme", "ui"],
+    "panels": ["splash", "db", "search", "sort", "library", "slideid", "round5", "empty", "train", "joblog", "opening", "phenotype", "phenotype_ui", "training_tools", "livepreview", "nuclei", "detector", "hud", "minpiece", "review", "annoman", "sessionlog", "align", "jobs", "restart", "quantify", "spatial", "exports", "deadends", "trash", "undo", "pan", "assistant", "panel", "rename", "theme", "ui", "demo"],
     "cells": ["cells"],
     "explore": ["pca", "explore"],
 }
@@ -34,7 +34,8 @@ def run(name, out):
     env = dict(os.environ, PYTHONIOENCODING="utf-8", DIVA_DATA=tempfile.mkdtemp(prefix=f"diva_{name}_"))
     env.setdefault("NUMBA_CACHE_DIR", str(out / "numba-cache"))
     t0 = time.perf_counter()
-    p = subprocess.run([sys.executable, str(script), str(ROOT), str(out)], capture_output=True, text=True,
+    runner = [str(HERE / "_macos.py")] if sys.platform == "darwin" else []
+    p = subprocess.run([sys.executable, *runner, str(script), str(ROOT), str(out)], capture_output=True, text=True,
                        encoding="utf-8", errors="replace", env=env, cwd=str(ROOT), timeout=900)
     secs = time.perf_counter() - t0
     lines = (p.stdout + p.stderr).splitlines()

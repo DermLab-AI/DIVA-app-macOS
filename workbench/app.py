@@ -545,7 +545,10 @@ class MainWindow(display.DisplayControls, QMainWindow):
         h.setContentsMargins(0, 0, 0, 0)
         h.setSpacing(0)
         mb = QMenuBar()
+        # Keep DIVA's menu actions in the same shortcut context as its viewer.
+        mb.setNativeMenuBar(False)
         h.addWidget(mb, 1)
+        mb.show()  # macOS initially hides a menu constructed as a native menu bar
         # the dark / light switch, at the far right of the menu row
         self.theme_button = QToolButton()
         self.theme_button.setObjectName("themeButton")
@@ -669,7 +672,8 @@ class MainWindow(display.DisplayControls, QMainWindow):
         self.theme_button.setIcon(icons.icon("moon" if light else "sun", 16, theme.TEXT_DIM, theme.TEXT,
                                              hover_color=theme.TEXT))
         target = "dark" if light else "light"
-        note = " (as Windows)" if theme.system_mode() == target else ""
+        system = "macOS" if sys.platform == "darwin" else "Windows"
+        note = f" (as {system})" if theme.system_mode() == target else ""
         self.theme_button.setToolTip(f"Switch to {target} theme{note}")
         for pref, act in getattr(self, "_theme_actions", {}).items():
             act.setChecked(pref == theme.saved_pref())
@@ -1372,7 +1376,8 @@ class MainWindow(display.DisplayControls, QMainWindow):
             if t is not None:
                 inv, ok = t.inverted()
                 if ok:
-                    switch = (linked.scale_of(t), inv.map(QRectF(self.viewer.pane_rects()[k]).center()))
+                    # Match the integer center pixel that QGraphicsView uses for pointer locations.
+                    switch = (linked.scale_of(t), inv.map(QPointF(self.viewer.pane_rects()[k].center())))
         if prev is not None:
             self.view_states[id(prev)] = self.viewer.view_state()
         QApplication.setOverrideCursor(Qt.WaitCursor)
@@ -1391,7 +1396,12 @@ class MainWindow(display.DisplayControls, QMainWindow):
             return
         QApplication.restoreOverrideCursor()
         if switch is not None:
-            self.viewer._set_view(*switch)
+            scale, anchor = switch
+            viewport = self.viewer.viewport().rect()
+            # centerOn uses the geometric center. Keep the same pixel under the center cursor
+            # even on an even-sized pane, where QRect.center() rounds down.
+            offset = QRectF(viewport).center() - QPointF(viewport.center())
+            self.viewer._set_view(scale, anchor + offset / scale)
         elif id(slide) in self.view_states:
             self.viewer.restore_view(self.view_states[id(slide)])
         self.active = slide
@@ -3759,6 +3769,9 @@ def run(argv=None, app=None, progress=None):
     if progress is not None:
         progress.stage("window")
     win = MainWindow()
+    if "--demo" in argv:
+        from .demo import Demo
+        win.demo = Demo(win)
     if "--screenshots" in argv:
         win.viewer.animate = False
     dialogs.dark_title_bar(win)

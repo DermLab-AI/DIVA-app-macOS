@@ -89,6 +89,7 @@ win.close_slide(sl); wait(100)
 
 # many open slides: the tab row scrolls sideways, the window never widens
 strip = win.tab_strip
+width_before = win.width()  # macOS can constrain the initial size to the desktop
 min_before = win.minimumSizeHint().width()
 check("a few tabs: no scroll arrows", strip.left_btn.isHidden() and strip.right_btn.isHidden())
 many = [s for n in DATABASE for s in folder_slides(n)][:12]
@@ -97,7 +98,7 @@ for s in many:
 wait(300)
 bar = strip.area.horizontalScrollBar()
 check("many tabs: the window keeps its width and minimum width (the tab row scrolls instead)",
-      win.width() == 1400 and win.minimumSizeHint().width() <= max(min_before, 1000) and bar.maximum() > 0,
+      win.width() == width_before and win.minimumSizeHint().width() <= max(min_before, 1000) and bar.maximum() > 0,
       (win.width(), min_before, win.minimumSizeHint().width(), bar.maximum()))
 last = win.doc_tabs[id(many[-1])]
 vp = strip.area.viewport()
