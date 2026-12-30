@@ -22,7 +22,7 @@ from PySide6.QtGui import QColor, QGuiApplication, QMovie, QPainter, QPainterPat
 from PySide6.QtWidgets import QApplication, QWidget
 
 from . import icons, theme
-from .branding import APP_FULL_NAME, APP_NAME, APP_VERSION
+from .branding import APP_FULL_NAME, APP_NAME, APP_VERSION, mac_launcher
 
 
 APP_ID = "DIVA.PathologyWorkbench"         # (tools/installer/diva.iss has it too)
@@ -398,7 +398,11 @@ def main(argv=None):
     shield_children()
     if "--demo" in argv:
         # Keep all demo annotations, models and analyses out of Documents/DIVA.
-        os.environ["DIVA_DATA"] = str(Path(__file__).resolve().parents[1] / ".local" / "Demo")
+        if mac_launcher():
+            root = Path.home() / "Library/Application Support" / APP_NAME
+        else:
+            root = Path(__file__).resolve().parents[1] / ".local"
+        os.environ["DIVA_DATA"] = str(root / "Demo")
         os.environ["DIVA_DEMO"] = "1"
     app = make_app(argv)
     try:

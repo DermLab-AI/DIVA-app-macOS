@@ -7,7 +7,9 @@
 
 # Pathology DIVA
 
-**Mac users** can follow the [Apple silicon setup and guided demo](docs/macOS.md). The download link below is the upstream Windows release.
+**[Download DIVA for Mac](https://github.com/chrislearns/DIVA-app-macOS/releases/download/v1.2.0-macos.1/DIVA-1.2.0-arm64.dmg)** · Apple silicon · macOS 15 or later · [Install and try the demo](docs/macOS.md)
+
+This community port of [Daniel Martin’s DIVA](https://github.com/pathologyDIVA/DIVA-app) has an ad hoc signature and no Apple notarization. macOS may block it on first launch.
 
 **The Pathology Digital Image Viewer & Analyzer:** a free, open-source desktop app for whole-slide pathology images. View,
 annotate and measure tissue, and train your own AI models. It all runs on your own computer, with no coding and no cloud.
@@ -36,6 +38,12 @@ annotations move both ways.
   own.
 
 ## Install
+
+### Mac with Apple silicon
+
+Open the [disk image](https://github.com/chrislearns/DIVA-app-macOS/releases/download/v1.2.0-macos.1/DIVA-1.2.0-arm64.dmg) and drag **DIVA** to **Applications**. Eject the disk image, then open **DIVA** from Applications. Choose **Help → Guided demo** to explore the included sample slide. Python and the analysis models are included. See the [Mac guide](docs/macOS.md) for first-launch instructions.
+
+### Windows
 
 You need Windows 10 (64-bit) and 2 GB of free disk space. DIVA hasn't been tested on Windows 11 yet. A graphics card makes the AI
 features faster, but isn't required. An NVIDIA card is needed only to *train* area segmentation and cell phenotyping models.
