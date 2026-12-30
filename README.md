@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="workbench/assets/brand/macos/logo-dark.svg">
-    <img src="workbench/assets/brand/macos/logo-light.svg" alt="DIVA | DermLab — Apple Silicon" width="360">
+    <img src="workbench/assets/brand/macos/logo-light.svg" alt="DIVA | DermLab — APPLE SILICON" width="360">
   </picture>
 </p>
 
