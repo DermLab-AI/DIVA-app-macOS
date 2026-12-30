@@ -1,4 +1,5 @@
 """Branded dialogs and window chrome, replacing Qt's stock versions."""
+# Modified for the macOS port to fit the two-line logo in About.
 import ctypes
 import os
 import sys
@@ -46,7 +47,7 @@ class AboutDialog(PanelDialog):
         v.setSpacing(0)
 
         mark = QLabel()
-        mark.setPixmap(icons.wordmark(220))
+        mark.setPixmap(icons.wordmark(296 if sys.platform == "darwin" else 220))
         mark.setAlignment(Qt.AlignCenter)
         v.addWidget(mark)
         v.addSpacing(12)

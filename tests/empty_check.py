@@ -1,6 +1,7 @@
 """Slides start empty, basics only: a newly opened slide has no annotation layers (drawing makes one); the Label tab
 with no slide open says so (no layer dropdown, no cell text); Delete all layers (one undo step); slide tabs as wide as
 their names need; an older database's empty default layers removed once. argv: project root."""
+# Modified for the macOS port to check its app icon at multiple sizes.
 import os
 import sys
 import tempfile
@@ -74,9 +75,13 @@ def same(size, name):
     want = QPixmap(str(icons.BRAND_DIR / name)).scaled(QSize(size, size), Qt.KeepAspectRatio,
                                                            Qt.SmoothTransformation).toImage()
     return ic.pixmap(QSize(size, size), 1.0).toImage().convertToFormat(want.format()) == want   # exact pixels, any screen scale
-check("the window icon is the mark drawn for small sizes (mark-small.png) at 16-36 px, the emblem with the name "
-      "at large ones", same(16, "mark-small.png") and same(32, "mark-small.png") and same(36, "mark-small.png")
-      and same(256, "emblem.png"))
+if sys.platform == "darwin":
+    check("macOS uses the two-line DermLab icon in the Dock and window",
+          all(same(size, "macos/emblem.png") for size in (16, 32, 64, 256)))
+else:
+    check("the window icon uses the small mark at 16-36 px and the full emblem at large sizes",
+          same(16, "mark-small.png") and same(32, "mark-small.png") and same(36, "mark-small.png")
+          and same(256, "emblem.png"))
 
 tab = win.doc_tabs[id(sl)]
 check("the slide's tab shows its whole name (wider than before, not cut)",

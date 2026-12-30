@@ -5,6 +5,10 @@ Change APP_NAME / APP_FULL_NAME here to rebrand the whole app.
 from pathlib import Path
 import sys
 
+# The macOS port uses the same icon for Finder, the DMG and the running app.
+MAC_BRAND = Path(__file__).parent / "assets" / "brand" / "macos"
+MAC_ICON = MAC_BRAND / "emblem.png"
+
 
 def mac_launcher():
     """Return this bundle's native entry point, or None in a source checkout."""

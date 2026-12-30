@@ -1,15 +1,15 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/logo-dark.svg">
-    <img src="docs/logo-light.svg" alt="DIVA" width="320">
+    <source media="(prefers-color-scheme: dark)" srcset="workbench/assets/brand/macos/logo-dark.svg">
+    <img src="workbench/assets/brand/macos/logo-light.svg" alt="DIVA | DermLab — Apple Silicon" width="360">
   </picture>
 </p>
 
 # Pathology DIVA
 
-**[Download DIVA for Mac](https://github.com/chrislearns/DIVA-app-macOS/releases/download/v1.2.0-macos.1/DIVA-1.2.0-arm64.dmg)** · Apple silicon · macOS 15 or later · [Install and try the demo](docs/macOS.md)
+**[Download DIVA for Mac](https://github.com/DermLab-AI/DIVA-app-macOS/releases/download/v1.2.0-macos.2/DIVA-1.2.0-arm64.dmg)** · Apple silicon · macOS 15 or later · [Install and try the demo](docs/macOS.md)
 
-This community port of [Daniel Martin’s DIVA](https://github.com/pathologyDIVA/DIVA-app) has an ad hoc signature and no Apple notarization. macOS may block it on first launch.
+This independent macOS port pairs [Daniel Martin’s original DIVA](https://github.com/pathologyDIVA/DIVA-app) with [DermLab’s](https://dermlab.ai/) mark. The app has an ad hoc signature and no Apple notarization. macOS may block it on first launch.
 
 **The Pathology Digital Image Viewer & Analyzer:** a free, open-source desktop app for whole-slide pathology images. View,
 annotate and measure tissue, and train your own AI models. It all runs on your own computer, with no coding and no cloud.
@@ -41,7 +41,7 @@ annotations move both ways.
 
 ### Mac with Apple silicon
 
-Open the [disk image](https://github.com/chrislearns/DIVA-app-macOS/releases/download/v1.2.0-macos.1/DIVA-1.2.0-arm64.dmg) and drag **DIVA** to **Applications**. Eject the disk image, then open **DIVA** from Applications. Choose **Help → Guided demo** to explore the included sample slide. Python and the analysis models are included. See the [Mac guide](docs/macOS.md) for first-launch instructions.
+Open the [disk image](https://github.com/DermLab-AI/DIVA-app-macOS/releases/download/v1.2.0-macos.2/DIVA-1.2.0-arm64.dmg) and drag **DIVA** to **Applications**. Eject the disk image, then open **DIVA** from Applications. Choose **Help → Guided demo** to explore the included sample slide. Python and the analysis models are included. See the [Mac guide](docs/macOS.md) for first-launch instructions.
 
 ### Windows
 

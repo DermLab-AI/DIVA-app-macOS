@@ -7,7 +7,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from workbench.branding import APP_VERSION
+from workbench.branding import APP_VERSION, MAC_ICON
 
 
 def launcher(name, demo=False):
@@ -20,7 +20,7 @@ def launcher(name, demo=False):
                 CFBundleVersion=APP_VERSION, CFBundleShortVersionString=APP_VERSION,
                 NSHighResolutionCapable=True)
     (bundle / "Info.plist").write_bytes(plistlib.dumps(info))
-    with Image.open(ROOT / "workbench/assets/brand/emblem.png") as image:
+    with Image.open(MAC_ICON) as image:
         image.save(bundle / "Resources/DIVA.icns", format="ICNS")
     runner = bundle / "MacOS/DIVA"
     runner.write_text('''#!/bin/sh
