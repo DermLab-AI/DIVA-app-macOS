@@ -1,6 +1,20 @@
 # DIVA on Apple silicon
 
-## Open the local app
+## Install the standalone app
+
+The disk image targets Apple silicon and macOS 15 or later. The packaged build was tested on macOS 26.6.2. It includes Python, the analysis models and a public sample slide.
+
+1. [Download the DIVA disk image](https://github.com/chrislearns/DIVA-app-macOS/releases/download/v1.2.0-macos.1/DIVA-1.2.0-arm64.dmg), open it and drag **DIVA** to **Applications**.
+2. Eject the image. Open **DIVA** from Applications.
+3. Choose **Help → Guided demo** to explore the sample.
+
+### First launch
+
+This community build uses an ad hoc signature and has no Apple notarization. macOS may block it because it cannot verify the developer. Check the [release and SHA-256 checksum](https://github.com/chrislearns/DIVA-app-macOS/releases/tag/v1.2.0-macos.1) and review [Apple’s guidance on opening downloaded apps](https://support.apple.com/en-us/102445). Only open software you trust. You can also [build DIVA from source](../tools/installer/macos/README.md).
+
+The app uses `~/Documents/DIVA` for the regular library. The guided demo uses `~/Library/Application Support/DIVA/Demo`. Launch errors go to `~/Library/Logs/DIVA/launch.log`.
+
+## Open the source checkout
 
 Double-click **DIVA Demo.app** in the checkout for a guided tour. **DIVA.app** starts the regular workbench. Both launchers use the adjacent Python environment, so keep them with the checkout. You can make a Finder alias for either one.
 

@@ -2,6 +2,20 @@
 
 Change APP_NAME / APP_FULL_NAME here to rebrand the whole app.
 """
+from pathlib import Path
+import sys
+
+
+def mac_launcher():
+    """Return this bundle's native entry point, or None in a source checkout."""
+    if sys.platform == "darwin":
+        contents = Path(__file__).resolve().parents[3]
+        entry = contents / "MacOS/DIVA"
+        if contents.name == "Contents" and contents.parent.suffix == ".app" and entry.is_file():
+            return entry
+    return None
+
+
 APP_NAME = "DIVA"
 APP_FULL_NAME = "Pathology Digital Image Viewer & Analyzer"
 APP_VERSION = "1.2.0"

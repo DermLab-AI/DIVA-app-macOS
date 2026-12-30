@@ -20,7 +20,7 @@ from PySide6.QtWidgets import (QApplication, QFrame, QMenuBar, QHBoxLayout, QLab
 from . import annotations as anno, cells as cellmod, dialogs, display, features, icons, motion, panels, slides as wsi, theme
 from . import align, align_host, doc_tabs, linked, pickers, review_host, slide_database, train_host, widgets
 from . import analyze, area_helper, embed_tools, explore_host, exports, guide, history, jobs, quantify, ruler_tool, runs, sessionlog, slide_labels, tissue_model, training_tools
-from .branding import APP_FULL_NAME, APP_NAME, APP_VERSION
+from .branding import APP_FULL_NAME, APP_NAME, APP_VERSION, mac_launcher
 from .viewer import DATABASE, SlideViewer, folder_slides
 
 TAB_NAMES = ["Label", "Train", "Explore", "Review"]
@@ -568,6 +568,8 @@ class MainWindow(display.DisplayControls, QMainWindow):
             "Help": ["User guide", "Keyboard shortcuts", "How DIVA works", None, "Open session log", "Open log folder",
                      "Copy this session's log", None, "Third-party notices", f"About {APP_NAME}"],
         }
+        if mac_launcher() and "--demo" not in sys.argv:
+            spec["Help"][:0] = ["Guided demo", None]
         for menu_name, items in spec.items():
             m = mb.addMenu(menu_name)
             if menu_name == "Edit":
@@ -587,6 +589,8 @@ class MainWindow(display.DisplayControls, QMainWindow):
             for it in items:
                 if it is None:
                     m.addSeparator()
+                elif it == "Guided demo":
+                    m.addAction(it, self.open_demo)
                 elif it == "Keyboard shortcuts":
                     m.addAction(it, self.open_shortcuts)
                 elif it == "Preferences…" and menu_name == "Edit":
@@ -1091,6 +1095,13 @@ class MainWindow(display.DisplayControls, QMainWindow):
         if p is None:
             return
         QDesktopServices.openUrl(QUrl.fromLocalFile(str(p.parent if folder else p)))
+
+    def open_demo(self):
+        """Use a separate process so the demo never shares the current slide library."""
+        from PySide6.QtCore import QProcess
+        ok, _pid = QProcess.startDetached(str(mac_launcher()), ["--demo"])
+        if not ok:
+            self.notify("Could not open the guided demo", 6000)
 
     def open_guide(self):
         """Help > User guide."""
