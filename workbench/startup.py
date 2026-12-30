@@ -146,9 +146,9 @@ class Splash(QWidget):
     what is loading and a thin progress bar."""
     W, H = 420, 300
     MARGIN = 32
-    TEXT_Y = 192
+    MAC_CREDITS = ("DIVA Courtesy of Daniel Martin", "macOS port courtesy of DermLab")
     # Reserve the full two-line mark on Mac. The animated DIVA fills its upper left.
-    LOGO, LOGO_H, LOGO_Y = (330, 108, 46) if sys.platform == "darwin" else (300, 84, 58)
+    LOGO, LOGO_H, LOGO_Y = (330, 97, 37) if sys.platform == "darwin" else (300, 84, 58)
     INTRO_WIDTH = round(LOGO * 1229 / 1748) if sys.platform == "darwin" else LOGO
 
     def __init__(self):
@@ -156,6 +156,8 @@ class Splash(QWidget):
         self.setAttribute(Qt.WA_TranslucentBackground)
         self.setFixedSize(self.W, self.H)
         self.setWindowTitle(APP_NAME)
+        if sys.platform == "darwin":
+            self.setAccessibleDescription("\n".join(self.MAC_CREDITS))
         self.text, self.value = "Starting…", 0.0
         self.frame = None                       # the current animation frame, scaled for the screen
         self.done = False                       # the animation reached its last frame
@@ -222,8 +224,13 @@ class Splash(QWidget):
                     p.drawPixmap(r.topLeft(), self.mac_logo)
                     p.restore()
         p.setPen(QColor(theme.TEXT_DIM))
-        p.setFont(theme.font(12))
-        p.drawText(QRectF(0, self.TEXT_Y, self.W, 20), Qt.AlignCenter, APP_FULL_NAME)
+        if sys.platform == "darwin":
+            p.setFont(theme.font(13))
+            for row, credit in enumerate(self.MAC_CREDITS):
+                p.drawText(QRectF(0, 156 + row * 21, self.W, 20), Qt.AlignCenter, credit)
+        else:
+            p.setFont(theme.font(12))
+            p.drawText(QRectF(0, 192, self.W, 20), Qt.AlignCenter, APP_FULL_NAME)
 
         x, w = self.MARGIN, self.W - 2 * self.MARGIN
         p.setFont(theme.font(11))

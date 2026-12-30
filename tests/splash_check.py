@@ -82,6 +82,9 @@ check("... each frame is drawn at the screen's own pixels (no blurry or jagged r
 # The macOS port holds the complete two-line mark after the DIVA animation.
 if sys.platform == "darwin":
     from workbench import icons
+    check("the Mac splash credits the original author and port on separate lines",
+          splash.accessibleDescription().splitlines() ==
+          ["DIVA Courtesy of Daniel Martin", "macOS port courtesy of DermLab"])
     expected = icons.wordmark(splash.LOGO, dpr)
     check("the finished Mac splash shows the two-line Apple Silicon logo",
           not expected.isNull() and splash.frame.toImage() == expected.toImage()
