@@ -7,9 +7,9 @@
 
 # Pathology DIVA
 
-**[Download DIVA for Mac](https://github.com/DermLab-AI/DIVA-app-macOS/releases/download/v1.2.0-macos.2/DIVA-1.2.0-arm64-Immix.dmg)** · Apple silicon · macOS 15 or later · [Install and try the demo](docs/macOS.md)
+**[Download DIVA for Mac](https://github.com/DermLab-AI/DIVA-app-macOS/releases/download/v1.2.0-macos.3/DIVA-1.2.0-arm64-Immix-notarized.dmg)** · Apple silicon · macOS 15 or later · [Install and try the demo](docs/macOS.md)
 
-This independent macOS port pairs [Daniel Martin’s original DIVA](https://github.com/pathologyDIVA/DIVA-app) with [DermLab’s](https://dermlab.ai/) mark. The app is signed with the Developer ID of **IMMIX CONCEPTS, LLC**. Apple hasn’t notarized this build, so macOS may block it on [first launch](docs/macOS.md#first-launch).
+This independent macOS port pairs [Daniel Martin’s original DIVA](https://github.com/pathologyDIVA/DIVA-app) with [DermLab’s](https://dermlab.ai/) mark. **IMMIX CONCEPTS, LLC** signed the app with its Developer ID. Apple notarized the app, and the [download includes the notarization ticket](docs/macOS.md#first-launch).
 
 **The Pathology Digital Image Viewer & Analyzer:** a free, open-source desktop app for whole-slide pathology images. View,
 annotate and measure tissue, and train your own AI models. It all runs on your own computer, with no coding and no cloud.
@@ -41,7 +41,7 @@ annotations move both ways.
 
 ### Mac with Apple silicon
 
-Open the [disk image](https://github.com/DermLab-AI/DIVA-app-macOS/releases/download/v1.2.0-macos.2/DIVA-1.2.0-arm64-Immix.dmg) and drag **DIVA** to **Applications**. Eject the disk image, then open **DIVA** from Applications. Choose **Help → Guided demo** to explore the included sample slide. Python and the analysis models are included. See the [Mac guide](docs/macOS.md) for first-launch instructions.
+Open the [disk image](https://github.com/DermLab-AI/DIVA-app-macOS/releases/download/v1.2.0-macos.3/DIVA-1.2.0-arm64-Immix-notarized.dmg) and drag **DIVA** to **Applications**. Eject the disk image, then open **DIVA** from Applications. Choose **Help → Guided demo** to explore the included sample slide. Python and the analysis models are included. See the [Mac guide](docs/macOS.md) for first-launch instructions.
 
 ### Windows
 

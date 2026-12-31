@@ -4,13 +4,17 @@
 
 The disk image targets Apple silicon and macOS 15 or later. The packaged build was tested on macOS 26.6.2. It includes Python, the analysis models and a public sample slide.
 
-1. [Download the DIVA disk image](https://github.com/DermLab-AI/DIVA-app-macOS/releases/download/v1.2.0-macos.2/DIVA-1.2.0-arm64-Immix.dmg), open it and drag **DIVA** to **Applications**.
+1. [Download the DIVA disk image](https://github.com/DermLab-AI/DIVA-app-macOS/releases/download/v1.2.0-macos.3/DIVA-1.2.0-arm64-Immix-notarized.dmg), open it and drag **DIVA** to **Applications**.
 2. Eject the image. Open **DIVA** from Applications.
 3. Choose **Help → Guided demo** to explore the sample.
 
 ### First launch
 
-The app inside `DIVA-1.2.0-arm64-Immix.dmg` is signed with the Developer ID of **IMMIX CONCEPTS, LLC**. The disk image itself is unsigned. Apple hasn’t notarized this build, so macOS may block it on first launch. Check the [release and SHA-256 checksum](https://github.com/DermLab-AI/DIVA-app-macOS/releases/tag/v1.2.0-macos.2) and review [Apple’s guidance on opening downloaded apps](https://support.apple.com/en-us/102445). Only open software you trust. You can also [build DIVA from source](../tools/installer/macos/README.md).
+The DIVA app in `DIVA-1.2.0-arm64-Immix-notarized.dmg` is signed by **IMMIX CONCEPTS, LLC** and notarized by Apple. The app includes the notarization ticket. The disk image itself is unsigned. You can compare the image with its [SHA-256 checksum](https://github.com/DermLab-AI/DIVA-app-macOS/releases/download/v1.2.0-macos.3/DIVA-1.2.0-arm64-Immix-notarized.dmg.sha256).
+
+If you downloaded an earlier build that macOS blocked, quit DIVA, eject the old disk image and use the download above. Replace the app in **Applications**, then open it from there.
+
+A first-launch confirmation for an app downloaded from the internet is normal. If macOS warns that it cannot check the app for malicious software, stop and confirm that you have the latest release and that its checksum matches. If the warning persists, leave the app closed and review [Apple’s guidance](https://support.apple.com/en-us/102445). You can also [build DIVA from source](../tools/installer/macos/README.md).
 
 The app uses `~/Documents/DIVA` for the regular library. The guided demo uses `~/Library/Application Support/DIVA/Demo`. Launch errors go to `~/Library/Logs/DIVA/launch.log`.
 
